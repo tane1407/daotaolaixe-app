@@ -21,7 +21,7 @@ export const LoginScreen = () => {
       />
       <Spacer h={30} />
       <CustomText
-        text="Đăng nhập"
+        text="đăng nhập"
         color={COLORS.brown}
         fontFamily={FontFamily.bold}
         fontSize={FontSize.s24}
