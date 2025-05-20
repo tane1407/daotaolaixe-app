@@ -4,7 +4,10 @@ export const imgs = {
   splash: require('./img/splash.png'),
   logoApp: require('./img/logo_app.png'),
   bgrHeader: require('./img/bgr_header.png'),
-
+  calendar: require('./img/calendar.png'),
+  dot: require('./img/dot.png'),
+  question: require('./img/question.png'),
+  arrow_right: require('./img/arrow_right_filled.png'),
 };
 
 const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>

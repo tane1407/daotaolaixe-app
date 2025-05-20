@@ -1,4 +1,5 @@
 import { LoginScreen } from "@/screens/Authentication/LoginScreen";
+import { QuestionDetail } from "@/screens/RoleManagement/QAndA/QuestionDetail";
 import { SCREEN_NAMES_STACK_AUTH } from "@/shared/constants/ScreenNames";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
@@ -12,7 +13,7 @@ export const StackAuth = () => {
       }}>
       <Stack.Screen
         name={SCREEN_NAMES_STACK_AUTH.Login}
-        component={LoginScreen}
+        component={QuestionDetail}
       />
     
     </Stack.Navigator>
