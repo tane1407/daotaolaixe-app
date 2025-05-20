@@ -11,7 +11,7 @@ interface CustomText {
   fontSize?: number;
   fontFamily?: string;
   color?: string;
-  styles?: TextStyle;
+  style?: TextStyle;
   moreProp?: TextProps;
   children?: ReactNode;
   canScale?: boolean;
@@ -46,7 +46,7 @@ const CustomText = ({
   fontSize = 14,
   fontFamily = FontFamily.regular,
   color = COLORS.txtBlack,
-  styles,
+  style,
   moreProp,
   children,
   onLayout,
@@ -68,7 +68,7 @@ const CustomText = ({
               ? 'italic'
               : undefined,
         },
-        styles,
+        style,
       ]}
       {...moreProp}>
       {text ?? ''}

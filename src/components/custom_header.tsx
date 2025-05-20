@@ -14,19 +14,21 @@ interface HeaderProp {
   title?: string;
   isShowBtnBack?: boolean;
   iconRight?: ReactNode;
+  children?: ReactNode;
 }
 
 export const CustomHeader = ({
   title = '',
   iconRight,
   isShowBtnBack = true,
+  children,
 }: HeaderProp) => {
   const navigation = useNavigation<NavigationProp<any>>();
   const insets = useSafeAreaInsets();
 
   return (
     <View>
-      <ImageBackground resizeMode="cover" source={imgs.bgrHeader}>
+      <ImageBackground resizeMode="cover" source={imgs.bgrHeader} >
         <View
           style={[
             styles.containerUsefull,
@@ -45,13 +47,14 @@ export const CustomHeader = ({
               text={title ?? ""}
               fontSize={FontSize.s16}
               fontFamily={FontFamily.bold}
-              styles={{textAlign: 'center'}}
+              style={{textAlign: 'center'}}
               color="white"
             />
           </View>
 
           <Expand>{iconRight && iconRight}</Expand>
         </View>
+        {children}
       </ImageBackground>
     </View>
   );

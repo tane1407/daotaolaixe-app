@@ -4,6 +4,11 @@ export const imgs = {
   splash: require('./img/splash.png'),
   logoApp: require('./img/logo_app.png'),
   bgrHeader: require('./img/bgr_header.png'),
+  avt: require('./img/avatar.png'),
+  icon1: require('./img/icon1.png'),
+  icon2: require('./img/icon2.png'),
+  icon3: require('./img/icon3.png'),
+  icon4: require('./img/icon4.png'),
 
 };
 
