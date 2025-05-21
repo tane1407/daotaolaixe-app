@@ -4,13 +4,9 @@ export const imgs = {
   splash: require('./img/splash.png'),
   logoApp: require('./img/logo_app.png'),
   bgrHeader: require('./img/bgr_header.png'),
-  calendar: require('./img/calendar.png'),
-  dot: require('./img/dot.png'),
-  question: require('./img/question.png'),
-  arrow_right: require('./img/arrow_right_filled.png'),
 };
 
-const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
+export const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
   <SvgWrapper component={Component} {...props} />;
 
 
@@ -32,6 +28,11 @@ import TabQAndA from "./svg/tab_question_and_answer.svg";
 import TabQAndAActive from "./svg/tab_question_and_answer_active.svg";
 import TabSurvey from "./svg/tab_survey.svg";
 import TabSurveyActive from "./svg/tab_survey_active.svg";
+import Calendar from "./svg/calendar.svg";
+import Dot from "./svg/dot.svg";
+import ArrowRight from "./svg/arrow_right_filled.svg";
+import PersonChat from "./svg/person_chat.svg";
+
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -51,4 +52,8 @@ export const TabQAndAIcon = wrapSvg(TabQAndA);
 export const TabQAndAActiveIcon = wrapSvg(TabQAndAActive);
 export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
+export const CalendarIcon = wrapSvg(Calendar);
+export const DotIcon = wrapSvg(Dot);
+export const ArrowRightIcon = wrapSvg(ArrowRight);
+export const PersonChatIcon = wrapSvg(PersonChat);
 

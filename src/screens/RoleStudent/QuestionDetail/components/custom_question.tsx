@@ -1,11 +1,10 @@
+import { CalendarIcon } from '@/assets';
 import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  Image,
 } from 'react-native';
-import { imgs } from '@/assets';
 
 interface Question {
   question: string;
@@ -22,7 +21,7 @@ export default function Question({ item }: Props) {
       <View style={styles.container}>
         <Text style={styles.question}>{item.question}</Text>
         <View style={styles.row}>
-          <Image source={imgs.calendar} style={styles.calendar} />
+          <CalendarIcon size = {16}/>
           <Text style={styles.date}>{item.date}</Text>
         </View>
       </View>

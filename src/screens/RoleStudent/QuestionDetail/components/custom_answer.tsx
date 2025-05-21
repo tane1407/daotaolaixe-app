@@ -1,3 +1,4 @@
+import { fake_answer } from '@/shared/Student_QuestionDetail/fakeAnswer';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
@@ -8,7 +9,7 @@ interface Props {
 export default function Answer({ answer }: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>{answer}</Text>
+      <Text style={styles.text}>{fake_answer}</Text>
     </View>
   );
 }

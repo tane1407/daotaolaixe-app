@@ -1,5 +1,5 @@
 import { LoginScreen } from "@/screens/Authentication/LoginScreen";
-import { QuestionDetail } from "@/screens/RoleManagement/QAndA/QuestionDetail";
+import { QuestionDetail } from "@/screens/RoleStudent/QuestionDetail/QuestionDetailScreen";
 import { SCREEN_NAMES_STACK_AUTH } from "@/shared/constants/ScreenNames";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
