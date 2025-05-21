@@ -1,7 +1,8 @@
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
+import CustomText from '@/components/custom_text';
 
 interface Props {
   item: {
@@ -19,8 +20,8 @@ export default function TestHistoryItem({item}: Props) {
   return (
     <View style={styles.row}>
       <View style={styles.left}>
-        <Text style={styles.date}>{item.date}</Text>
-        <Text style={styles.attempt}>{item.lan}</Text>
+        <CustomText text={item.date} styles={styles.date} />
+        <CustomText text={item.lan} styles={styles.attempt} />
       </View>
 
       <View style={styles.timelineContainer}>
@@ -29,23 +30,23 @@ export default function TestHistoryItem({item}: Props) {
       </View>
 
       <View style={styles.right}>
-        <Text style={styles.course}>{item.course}</Text>
+        <CustomText text={item.course} styles={styles.course} />
         <View style={styles.scoreRow}>
-          <Text style={styles.scoreLabel}>Điểm kiểm tra:</Text>
-          <Text style={styles.score}> {item.score}</Text>
+          <CustomText text="Điểm kiểm tra:" styles={styles.scoreLabel} />
+          <CustomText text={item.score.toString()} styles={styles.score} />
         </View>
 
         <View style={styles.statusRow}>
           <View
             style={[styles.dot, isPassed ? styles.greenDot : styles.redDot]}
           />
-          <Text
-            style={[
-              styles.statusText,
-              isPassed ? styles.passed : styles.failed,
-            ]}>
-            {item.status}
-          </Text>
+          <CustomText
+            text={item.status}
+            styles={{
+              ...styles.statusText,
+              color: isPassed ? 'green' : 'red',
+            }}
+          />
         </View>
       </View>
     </View>
@@ -110,6 +111,8 @@ const styles = StyleSheet.create({
   },
   scoreRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   scoreLabel: {
     fontSize: FontSize.s16,
@@ -138,11 +141,5 @@ const styles = StyleSheet.create({
   statusText: {
     fontWeight: 'bold',
     fontSize: FontSize.s12,
-  },
-  passed: {
-    color: 'green',
-  },
-  failed: {
-    color: 'red',
   },
 });

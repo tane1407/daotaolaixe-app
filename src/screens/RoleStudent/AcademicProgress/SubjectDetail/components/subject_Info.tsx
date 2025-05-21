@@ -34,14 +34,14 @@ export default function SubjectInfo({
 
       <View style={styles.row}>
         <CustomText styles={styles.label}>Ngày kiểm tra:</CustomText>
-        <CustomText styles={{...styles.value, ...styles.date}}>
+        <CustomText styles={{...styles.value, ...styles.boldText, color: '#0089DC'}}>
           {date}
         </CustomText>
       </View>
 
       <View style={styles.row}>
         <CustomText styles={styles.label}>Điểm:</CustomText>
-        <CustomText styles={{...styles.value, ...styles.score}}>
+        <CustomText styles={{...styles.value, ...styles.boldText}}>
           {score}
         </CustomText>
       </View>
@@ -91,12 +91,7 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.regular,
     color: COLORS.txtBlack,
   },
-  date: {
-    fontFamily: FontFamily.bold,
-    color: '#0089DC',
-    fontWeight: '600',
-  },
-  score: {
+  boldText: {
     fontFamily: FontFamily.bold,
   },
   status: {
