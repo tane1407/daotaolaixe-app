@@ -4,9 +4,8 @@ import {SubjectDetailScreen} from './SubjectDetail/SubjectDetailScreen';
 
 export const AcademicProgressScreen = () => {
   return (
-    // <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-    //   <CustomText text="Quá trình học tập" />
-    // </View>
-    <SubjectDetailScreen />
+    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+      <CustomText text="Quá trình học tập" />
+    </View>
   );
 };
