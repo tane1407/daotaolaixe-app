@@ -35,9 +35,9 @@ export const MainNavigation = () => {
       {role == null ? (
         <StackAuth />
       ) : role?.value == 1 ? (
-        <StackTeacher />
-      ) : role?.value == 2 ? (
         <StackStudent />
+      ) : role?.value == 2 ? (
+        <StackTeacher />
       ) : role?.value == 3 ? (
         <StackManagement />
       ) : <></>}
