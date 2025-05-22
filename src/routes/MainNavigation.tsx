@@ -23,12 +23,6 @@ export const MainNavigation = () => {
 
   return (
     <NavigationContainer ref={navigationRef}>
-      <StatusBar
-        barStyle={'dark-content'}
-        translucent
-        backgroundColor={'transparent'}
-        hidden={false}
-      />
       <StackStudent />
       {/* {role == null ? (
         <StackAuth />
