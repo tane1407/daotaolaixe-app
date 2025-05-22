@@ -30,7 +30,6 @@ export const MainNavigation = () => {
         hidden={false}
       />
       <StackStudent />
-
       {/* {role == null ? (
         <StackAuth />
       ) : role?.value == 1 ? (
