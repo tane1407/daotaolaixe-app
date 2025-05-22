@@ -1,5 +1,4 @@
 import { ArrowRightIcon, CalendarIcon, DotIcon, PersonChatIcon } from '@/assets';
-import { ArrayRole } from '@/redux/slices/role_slice';
 import React from 'react';
 import {
   View,

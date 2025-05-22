@@ -6,9 +6,8 @@ export const imgs = {
   bgrHeader: require('./img/bgr_header.png'),
 };
 
-export const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
+const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
   <SvgWrapper component={Component} {...props} />;
-
 
 import TabHome from "./svg/tab_home.svg";
 import TabAcademicProgress from "./svg/tab_academic_progress.svg";
@@ -32,7 +31,6 @@ import Calendar from "./svg/calendar.svg";
 import Dot from "./svg/dot.svg";
 import ArrowRight from "./svg/arrow_right_filled.svg";
 import PersonChat from "./svg/person_chat.svg";
-
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
