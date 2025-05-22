@@ -6,7 +6,7 @@ import { COLORS } from '@/shared/constants/Colors';
 import Animated from 'react-native-reanimated';
 
 
-interface CustomText {
+interface CustomText extends TextProps{
   text?: string;
   fontSize?: number;
   fontFamily?: string;
