@@ -2,16 +2,15 @@ import React, {useState} from 'react';
 import {
   FlatList, // thêm dòng này
   SafeAreaView,
-  View,
-  Text,
+  // Text,
   StyleSheet,
-  TouchableOpacity,
-  ImageBackground,
-  Image,
+  // TouchableOpacity,
+  // ImageBackground,
 } from 'react-native';
 
-
-import {Imgs} from '../../../assets/img'; // chỉnh đường dẫn nếu cần
+// import {BackIcon, imgs} from '@/assets'; 
+import {ItemNotification} from './components/ItemNotification';
+import { CustomHeader } from '@/components/custom_header';
 
 const notifications = [
   {
@@ -31,31 +30,36 @@ const notifications = [
   {
     id: '3',
     title: 'Đánh giá ngay!',
-    content: 'Bạn vừa kết thúc môn học lý thuyết “Cấu tạo và sửa chữa thông thường”...',
+    content:
+      'Bạn vừa kết thúc môn học lý thuyết “Cấu tạo và sửa chữa thông thường”...',
     time: '15:01 - 17/04/2025',
   },
   {
     id: '4',
     title: 'Thông báo lịch học',
-    content: 'Bạn có buổi học lý thuyết “Cấu tạo và sửa chữa thông thường” vào lúc...',
+    content:
+      'Bạn có buổi học lý thuyết “Cấu tạo và sửa chữa thông thường” vào lúc...',
     time: '16:04 - 16/04/2025',
   },
   {
     id: '5',
     title: 'Thời gian bảo lưu khóa học',
-    content: 'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
+    content:
+      'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
     time: '09:00 - 02/04/2025',
   },
   {
     id: '6',
     title: 'Thời gian bảo lưu khóa học',
-    content: 'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
+    content:
+      'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
     time: '09:00 - 02/04/2025',
   },
   {
     id: '7',
     title: 'Thời gian bảo lưu khóa học',
-    content: 'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
+    content:
+      'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
     time: '09:00 - 02/04/2025',
   },
   // Thêm câu hỏi nếu cần
@@ -64,36 +68,26 @@ const notifications = [
 const NotificationScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
-      <ImageBackground
-        source={Imgs.bg}
+      {/* <ImageBackground
+        source={imgs.bgrHeader}
         style={styles.header}
         resizeMode="cover">
         <TouchableOpacity style={styles.backButton}>
-          <Image source={Imgs.back} style={styles.backImg} />
+          <BackIcon/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Thông báo</Text>
-      </ImageBackground>
-
+      </ImageBackground> */}
+       <CustomHeader title="Thông báo" />
       <FlatList
         contentContainerStyle={styles.content}
         data={notifications}
         keyExtractor={item => item.id.toString()}
         renderItem={({item}) => (
-          <View style={styles.card}>
-            <View style={styles.leftIcon}>
-              <Image
-                source={Imgs.notification}
-                style={styles.notificationIcon}
-              />
-            </View>
-            <View style={styles.rightContent}>
-              <Text style={styles.notificationTitle}>{item.title}</Text>
-              <Text style={styles.notificationContent} numberOfLines={2}>
-                {item.content}
-              </Text>
-              <Text style={styles.notificationTime}>{item.time}</Text>
-            </View>
-          </View>
+          <ItemNotification
+            title={item.title}
+            content={item.content}
+            time={item.time}
+          />
         )}
       />
     </SafeAreaView>
