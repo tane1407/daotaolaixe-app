@@ -7,4 +7,6 @@ export const COLORS = {
   brown: '#73190F',
   bgrPrimary: '#F4E7DC',
   blue: '#007BFF',
+  yellowOrange: "#F2A000",
+  border: '#ECD7C5',
 };

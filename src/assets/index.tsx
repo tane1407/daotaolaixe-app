@@ -8,7 +8,7 @@ export const imgs = {
 
 const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
   <SvgWrapper component={Component} {...props} />;
-import DocumentTexClockFilled from './svg/document_text_clock_filled.svg';
+
 import TabHome from './svg/tab_home.svg';
 import TabAcademicProgress from './svg/tab_academic_progress.svg';
 import TabAcademicSchedule from './svg/tab_academic_schedule.svg';
@@ -27,8 +27,9 @@ import TabQAndA from './svg/tab_question_and_answer.svg';
 import TabQAndAActive from './svg/tab_question_and_answer_active.svg';
 import TabSurvey from './svg/tab_survey.svg';
 import TabSurveyActive from './svg/tab_survey_active.svg';
+import NoImage from './svg/no_image.svg';
+import DocumentTexClockFilled from './svg/document_text_clock_filled.svg';
 
-export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
 export const TabAcademicScheduleIcon = wrapSvg(TabAcademicSchedule);
@@ -47,3 +48,7 @@ export const TabQAndAIcon = wrapSvg(TabQAndA);
 export const TabQAndAActiveIcon = wrapSvg(TabQAndAActive);
 export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
+export const NoImageIcon = wrapSvg(NoImage);
+export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
+
+
