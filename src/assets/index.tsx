@@ -29,6 +29,9 @@ import TabSurvey from './svg/tab_survey.svg';
 import TabSurveyActive from './svg/tab_survey_active.svg';
 import NoImage from './svg/no_image.svg';
 import DocumentTexClockFilled from './svg/document_text_clock_filled.svg';
+import CheckmarkCircleFilledCompleted from './svg/checkmark_circle_filled_completed.svg';
+import CheckmarkCircleFilledPending from './svg/checkmark_circle_filled_pending.svg';
+import PersonFilled from './svg/person_filled.svg';
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -50,5 +53,8 @@ export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
 export const NoImageIcon = wrapSvg(NoImage);
 export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
+export const CheckmarkCircleFilledCompletedIcon = wrapSvg(CheckmarkCircleFilledCompleted);
+export const CheckmarkCircleFilledPendingIcon = wrapSvg(CheckmarkCircleFilledPending);
+export const PersonFilledIcon = wrapSvg(PersonFilled);
 
 
