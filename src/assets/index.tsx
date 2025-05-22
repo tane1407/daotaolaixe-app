@@ -29,6 +29,7 @@ import TabQAndA from "./svg/tab_question_and_answer.svg";
 import TabQAndAActive from "./svg/tab_question_and_answer_active.svg";
 import TabSurvey from "./svg/tab_survey.svg";
 import TabSurveyActive from "./svg/tab_survey_active.svg";
+import Notification from "./svg/bell.svg"
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -48,4 +49,5 @@ export const TabQAndAIcon = wrapSvg(TabQAndA);
 export const TabQAndAActiveIcon = wrapSvg(TabQAndAActive);
 export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
+export const NotificationIcon = wrapSvg(Notification);
 
