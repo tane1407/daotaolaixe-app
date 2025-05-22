@@ -1,25 +1,19 @@
 import React from 'react';
-import {StyleSheet, View, Text, FlatList} from 'react-native';
+import {StyleSheet, View, FlatList} from 'react-native';
 import ProfileIcon from '@/assets/svg/Person.svg';
 import LicenseIcon from '@/assets/svg/License.svg';
 import TagIcon from '@/assets/svg/InvitionCode.svg';
 import InfoIcon from '@/assets/svg/Info.svg';
 import LogoutIcon from '@/assets/svg/Exit.svg';
-import CircularAvatar from './components/CircularAvatar';
-import AccountOptionItem from './components/AccountOptionItem';
-import {
-  normalize,
-  moderateVertical,
-  moderateHorizontal,
-} from '@/utils/responsive';
+import AccountOptionItem from './components/account_option_item';
+import {moderateVertical} from '@/utils/responsive';
 import {COLORS} from '@/shared/constants/Colors';
 import {CustomHeader} from '@/components/custom_header';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import CustomText from '@/components/custom_text';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 import Spacer from '@/components/spacer';
-
-const userAvatar = require('./assets/avatar_example.png');
+import UniImage from '@/components/uni_image';
 
 const userData = {
   name: 'Trần Văn Thành',
@@ -53,10 +47,13 @@ export const AccountScreen = () => {
       />
 
       <View style={styles.whiteSheet}>
-        <View
-          style={{marginTop: -AVATAR_DISPLAY_SIZE / 2, alignSelf: 'center'}}>
-          <CircularAvatar source={userAvatar} size={AVATAR_DISPLAY_SIZE} />
-        </View>
+        <UniImage
+          uri={
+            'https://img.tripi.vn/cdn-cgi/image/width=700,height=700/https://gcs.tripi.vn/public-tripi/tripi-feed/img/482763KuS/anh-mo-ta.png'
+          }
+          mode="cover"
+          style={styles.avatar}
+        />
 
         <CustomText
           styles={{textAlign: 'center', marginVertical: 8}}
@@ -95,11 +92,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  avatarOuterContainer: {
-    position: 'absolute',
-    alignSelf: 'center',
-    zIndex: 1,
-  },
   whiteSheet: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -108,23 +100,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: SpaceHorizontal,
     marginTop: -20,
   },
-  whiteSheetContent: {
-    alignItems: 'center',
-    paddingHorizontal: moderateHorizontal(20),
-  },
-  userName: {
-    fontSize: normalize(18),
-    fontWeight: 'bold',
-    textAlign: 'center',
-    color: COLORS.brown,
-  },
-  userId: {
-    fontSize: normalize(12),
-    textAlign: 'center',
-    color: COLORS.txtBlack,
-  },
-  menuList: {
-    width: '100%',
+  avatar: {
+    height: AVATAR_DISPLAY_SIZE,
+    aspectRatio: 1,
+    borderRadius: 100,
+    marginTop: -AVATAR_DISPLAY_SIZE / 2,
+    borderWidth: 1,
+    borderColor: COLORS.white,
+    alignSelf: 'center',
   },
   separator: {
     height: 1,

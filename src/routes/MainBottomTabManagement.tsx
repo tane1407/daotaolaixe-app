@@ -15,8 +15,8 @@ import {
 import {StatisticsScreen} from '@/screens/RoleManagement/Statistics/StatisticsScreen';
 import {QAndAScreen} from '@/screens/RoleManagement/QAndA/QAndAScreen';
 import {SurveyScreen} from '@/screens/RoleManagement/Survey/SurveyScreen';
-import {AccountManagementScreen} from '@/screens/RoleManagement/Account/AccountManagementScreen';
-import { SCREEN_NAMES_STACK_MANAGEMENT } from '@/shared/constants/ScreenNames';
+import {AccountScreen} from '@/screens/RoleManagement/Account/AccountScreen';
+import {SCREEN_NAMES_STACK_MANAGEMENT} from '@/shared/constants/ScreenNames';
 
 const Tab = createBottomTabNavigator();
 
@@ -35,7 +35,11 @@ export const MainBottomTabManagement = () => {
         options={{
           title: 'Thống kê',
           tabBarIcon: ({focused}) => {
-            return focused ? <TabStatisticsActiveIcon /> : <TabStatisticsIcon />;
+            return focused ? (
+              <TabStatisticsActiveIcon />
+            ) : (
+              <TabStatisticsIcon />
+            );
           },
         }}
       />
@@ -61,7 +65,7 @@ export const MainBottomTabManagement = () => {
       />
       <Tab.Screen
         name={SCREEN_NAMES_STACK_MANAGEMENT.Account}
-        component={AccountManagementScreen}
+        component={AccountScreen}
         options={{
           title: 'Tài khoản',
           tabBarIcon: ({focused}) => {

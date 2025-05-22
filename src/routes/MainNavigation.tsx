@@ -1,5 +1,4 @@
 import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {StatusBar} from 'react-native';
 import {useEffect, useState} from 'react';
 import {navigationRef} from './hook/navigationRef';
@@ -8,9 +7,7 @@ import {StackStudent} from './StackStudent';
 import {StackTeacher} from './StackTeacher';
 import {StackManagement} from './StackManagement';
 import {useAppSelector} from '@/hooks/useRedux';
-import { SplashScreen } from '@/screens/Authentication/SplashScreen';
-
-const Stack = createNativeStackNavigator();
+import {SplashScreen} from '@/screens/Authentication/SplashScreen';
 
 export const MainNavigation = () => {
   const {role} = useAppSelector(state => state.role);
@@ -41,7 +38,9 @@ export const MainNavigation = () => {
         <StackTeacher />
       ) : role?.value == 3 ? (
         <StackManagement />
-      ) : <></>} */}
+      ) : (
+        <></>
+      )} */}
     </NavigationContainer>
   );
 };
