@@ -1,27 +1,30 @@
-import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import CustomText from '@/components/custom_text';
 
-interface Props {
-  item: {
-    date: string;
-    lan: string;
-    course: string;
-    score: number;
-    status: string;
-  };
+interface ItemTestHistorProps {
+  date: string;
+  lan: string;
+  course: string;
+  score: number;
+  status: string;
 }
 
-export default function TestHistoryItem({item}: Props) {
-  const isPassed = item.status === 'Đạt';
+export default function ItemTestHistory({
+  date,
+  lan,
+  course,
+  score,
+  status,
+}: ItemTestHistorProps) {
+  const isPassed = status === 'Đạt';
 
   return (
     <View style={styles.row}>
       <View style={styles.left}>
-        <CustomText text={item.date} styles={styles.date} />
-        <CustomText text={item.lan} styles={styles.attempt} />
+        <CustomText text={date} styles={styles.date} />
+        <CustomText text={lan} styles={styles.attempt} />
       </View>
 
       <View style={styles.timelineContainer}>
@@ -30,10 +33,10 @@ export default function TestHistoryItem({item}: Props) {
       </View>
 
       <View style={styles.right}>
-        <CustomText text={item.course} styles={styles.course} />
+        <CustomText text={course} styles={styles.course} />
         <View style={styles.scoreRow}>
           <CustomText text="Điểm kiểm tra:" styles={styles.scoreLabel} />
-          <CustomText text={item.score.toString()} styles={styles.score} />
+          <CustomText text={score.toString()} styles={styles.score} />
         </View>
 
         <View style={styles.statusRow}>
@@ -41,7 +44,7 @@ export default function TestHistoryItem({item}: Props) {
             style={[styles.dot, isPassed ? styles.greenDot : styles.redDot]}
           />
           <CustomText
-            text={item.status}
+            text={status}
             styles={{
               ...styles.statusText,
               color: isPassed ? 'green' : 'red',

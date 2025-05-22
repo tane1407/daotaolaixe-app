@@ -1,6 +1,5 @@
 import CustomText from '@/components/custom_text';
 import {View} from 'react-native';
-import {SubjectDetailScreen} from './SubjectDetail/SubjectDetailScreen';
 
 export const AcademicProgressScreen = () => {
   return (

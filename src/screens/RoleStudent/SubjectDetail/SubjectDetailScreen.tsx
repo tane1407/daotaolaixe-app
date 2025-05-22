@@ -2,20 +2,23 @@ import {CustomHeader} from '@/components/custom_header';
 import CustomText from '@/components/custom_text';
 import SubjectInfo from './components/subject_Info';
 import React from 'react';
-import {View, StyleSheet, FlatList} from 'react-native';
+import {View, StyleSheet, FlatList, ScrollView} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import TestHistoryItem from './components/test_history_item';
+import ItemTestHistory from './components/test_history_item';
 import {DocumentTexClockFilledIcon} from '@/assets';
-import {
-  subjectData,
-  testHistory,
-} from '@/shared/Student_SubjectDetail/fakeSubjectDetail';
+import {subjectData, testHistory} from '@/shared/mock/fakeSubjectDetail';
+import Divider from '@/components/line';
+import {SpaceHorizontal} from '@/shared/constants/Another';
+import {COLORS} from '@/shared/constants/Colors';
+import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 
 export const SubjectDetailScreen = () => {
   return (
     <SafeAreaView style={styles.container} edges={['right', 'bottom', 'left']}>
       <CustomHeader title="Chi tiết môn học" />
-      <View style={styles.section}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{padding: SpaceHorizontal}}>
         <SubjectInfo
           subject={subjectData.title}
           teacher={subjectData.teacher}
@@ -24,19 +27,32 @@ export const SubjectDetailScreen = () => {
           status={subjectData.status}
           note={subjectData.notes}
         />
-      </View>
-      <View style={styles.divider} />
-      <View style={styles.section}>
+
+        <Divider style={{marginVertical: 16}} />
+
         <View style={styles.row}>
           <DocumentTexClockFilledIcon style={styles.icon} />
-          <CustomText text="Lịch sử kiểm tra" styles={styles.historyTitle} />
+          <CustomText
+            text="Lịch sử kiểm tra"
+            color={COLORS.blue}
+            fontSize={FontSize.s16}
+            fontFamily={FontFamily.bold}
+          />
         </View>
+
         <FlatList
           data={testHistory.reverse()}
-          keyExtractor={item => item.id}
-          renderItem={({item}) => <TestHistoryItem item={item} />}
+          renderItem={({item}) => (
+            <ItemTestHistory
+              date={item.date}
+              lan={item.lan}
+              course={item.course}
+              score={0}
+              status={item.status}
+            />
+          )}
         />
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -51,17 +67,12 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    alignItems: 'center',
   },
   icon: {
     width: 24,
     height: 24,
     marginRight: 8,
-  },
-  historyTitle: {
-    fontWeight: 'bold',
-    color: '#007BFF',
-    fontSize: 16,
-    marginBottom: 10,
   },
   divider: {
     height: 1,

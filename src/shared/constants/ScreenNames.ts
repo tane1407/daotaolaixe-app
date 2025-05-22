@@ -1,9 +1,12 @@
+import {SubjectDetailScreen} from '@/screens/RoleStudent/SubjectDetail/SubjectDetailScreen';
+
 export const SCREEN_NAMES_STACK_STUDENT = {
   MainBottomTab: 'MainBottomTab',
   Home: 'Home',
   AcademicSchedule: 'AcademicSchedule',
   AcademicProgress: 'AcademicProgress',
   Account: 'Account',
+  SubjectDetailScreen: 'SubjectDetailScreen',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {
@@ -23,4 +26,4 @@ export const SCREEN_NAMES_STACK_MANAGEMENT = {
 
 export const SCREEN_NAMES_STACK_AUTH = {
   Login: 'Login',
-}
+};

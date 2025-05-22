@@ -25,4 +25,20 @@ export const testHistory = [
     score: 9,
     status: 'Đạt',
   },
+  {
+    id: '3',
+    date: '07/05/2025',
+    lan: 'Lần 3',
+    course: 'Khóa học K112',
+    score: 9,
+    status: 'Chưa đạt',
+  },
+  {
+    id: '4',
+    date: '07/05/2025',
+    lan: 'Lần 4',
+    course: 'Khóa học K112',
+    score: 9,
+    status: 'Đạt',
+  },
 ]; 
