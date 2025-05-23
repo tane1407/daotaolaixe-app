@@ -111,6 +111,6 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 1,
-    backgroundColor: COLORS.bgrPrimary,
+    backgroundColor: COLORS.yellowBorder,
   },
 });

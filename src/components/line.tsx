@@ -11,7 +11,7 @@ type DividerProps = {
 };
 
 function Divider({
-  color = COLORS.bgrPrimary,
+  color = COLORS.yellowBorder,
   length,
   thickness = 1,
   vertical = false,
