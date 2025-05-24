@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import CustomText from '../../../../components/custom_text';
-import Spacer from '../../../../components/spacer';
+import CustomText from '@/components/custom_text';
+import Spacer from '@/components/spacer';
 import { FontFamily } from '@/shared/constants/FontStyles';
 import { COLORS } from '@/shared/constants/Colors';
 import {
