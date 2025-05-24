@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
   },
   container: {
-    backgroundColor: '#FFFBF0',
+    backgroundColor:COLORS.backgorund,
     paddingHorizontal: 16,
     paddingBottom: 16,
   },
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: FontFamily.bold,
-    fontSize: 14,
+    fontSize: 18,
     color: COLORS.brown,
   },
   mapPlaceholder: {

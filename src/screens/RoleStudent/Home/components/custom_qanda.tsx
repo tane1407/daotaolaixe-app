@@ -16,7 +16,7 @@ const CustomQnA = ({ question, user, date }: Props) => {
     return (
         <View style={styles.container}>
             <CustomText
-                fontSize={14}
+                fontSize={16}
                 fontFamily={FontFamily.regular}
                 color={COLORS.txtBlack}
             >
@@ -29,21 +29,21 @@ const CustomQnA = ({ question, user, date }: Props) => {
                 <TabHomeQAMemIcon width={16} height={16} />
                 <Spacer w={4} />
                 <CustomText
-                    fontSize={13}
+                    fontSize={14}
                     fontFamily={FontFamily.regular}
-                    color={COLORS.txtBlack}
+                    color={COLORS.lightBlack}
                 >
                     {user}
                 </CustomText>
-
+                <View style={styles.dot} />
                 <Spacer w={12} />
 
                 <TabHomeQADateIcon width={16} height={16} />
                 <Spacer w={4} />
                 <CustomText
-                    fontSize={13}
+                    fontSize={14}
                     fontFamily={FontFamily.regular}
-                    color={COLORS.txtBlack}
+                    color={COLORS.lightBlack}
                 >
                     {date}
                 </CustomText>
@@ -52,8 +52,8 @@ const CustomQnA = ({ question, user, date }: Props) => {
             <Spacer h={6} />
 
             <CustomText
-                fontSize={14}
-                fontFamily={FontFamily.medium}
+                fontSize={16}
+                fontFamily={FontFamily.bold}
                 color={COLORS.blue}
             >
                 Xem trả lời →
@@ -70,6 +70,14 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
+    dot: {
+        width: 8,
+        height: 8,
+        borderRadius: 5,
+        backgroundColor:COLORS.bgrPrimary,
+        marginLeft: 8
+
+      },
 });
 
 export default CustomQnA;

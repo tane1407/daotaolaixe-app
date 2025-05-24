@@ -40,9 +40,9 @@ const CustomSchedule = ({ title, description, time, room }: ScheduleProps) => {
             <Spacer h={8} />
 
             <View style={styles.row}>
-                <TabHomeScheduleTimeIcon width={16} height={16} />
+                <TabHomeScheduleTimeIcon width={14} height={14} />
                 <Spacer w={6} />
-                <CustomText fontSize={13} color={COLORS.txtBlack}>
+                <CustomText fontSize={14} color={COLORS.txtBlack}>
                     {time}
                 </CustomText>
             </View>
@@ -50,9 +50,9 @@ const CustomSchedule = ({ title, description, time, room }: ScheduleProps) => {
             <Spacer h={6} />
 
             <View style={styles.row}>
-                <TabHomeScheduleRoomIcon width={16} height={16} />
+                <TabHomeScheduleRoomIcon width={14} height={14} />
                 <Spacer w={6} />
-                <CustomText fontSize={13} color={COLORS.txtBlack}>
+                <CustomText fontSize={14} color={COLORS.txtBlack}>
                     {room}
                 </CustomText>
             </View>

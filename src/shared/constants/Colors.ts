@@ -5,6 +5,8 @@ export const COLORS = {
   backDrop: 'rgba(0,0,0,0.4)',
   white: '#FFFFFF',
   brown: '#73190F',
-  bgrPrimary: "#F4E7DC",
-  blue:"#0089DC",
+  bgrPrimary: '#F4E7DC',
+  blue:'#0089DC',
+  backgorund:'#FFFBF0',
+  lightBlack:'#858585',
 };

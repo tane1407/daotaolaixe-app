@@ -10,7 +10,7 @@ const CustomHeaderInfoUser = () => {
         <View style={styles.container}>
             <TabHomeAvatarIcon width={40} height={40} style={styles.avatar} />
             <View>
-                <CustomText fontSize={14} fontFamily={FontFamily.medium} color={COLORS.white}>
+                <CustomText fontSize={18} fontFamily={FontFamily.bold} color={COLORS.white}>
                     Chào Thành
                 </CustomText>
                 <CustomText fontSize={12} fontFamily={FontFamily.regular} color={COLORS.white}>

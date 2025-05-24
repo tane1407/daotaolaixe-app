@@ -4,7 +4,7 @@ import CustomText from '@/components/custom_text';
 import { FontFamily } from '@/shared/constants/FontStyles';
 import { COLORS } from '@/shared/constants/Colors';
 import {
-    TabSurveyIcon,
+    TabHomeSurveyIcon,
     TabHomeQandAIcon,
     TabHomeAbsenceIcon,
     TabHomeMapIcon,
@@ -13,7 +13,7 @@ import {
 const menuItems = [
     { label: 'Hỏi - Đáp', icon: TabHomeQandAIcon },
     { label: 'Thông báo vắng', icon: TabHomeAbsenceIcon },
-    { label: 'Khảo sát', icon: TabSurveyIcon },
+    { label: 'Khảo sát', icon: TabHomeSurveyIcon },
     { label: 'Bản đồ vị trí xe', icon: TabHomeMapIcon },
 ];
 
@@ -29,7 +29,7 @@ const HomeMenu = () => {
                                 <Icon width={48} height={48} />
                             </View>
                             <CustomText
-                                fontSize={12}
+                                fontSize={14}
                                 fontFamily={FontFamily.bold}
                                 styles={styles.menuLabel}
                             >
@@ -57,18 +57,19 @@ const styles = StyleSheet.create({
         elevation: 2,
         borderBottomWidth: 1,
         borderBottomColor: '#FCECCC',
-        marginTop: 10, // 👈 tạo hiệu ứng "nổi lên" dính vào header
+        marginTop: 10, 
         zIndex: 10,
       },
       
     menuRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        gap: 4,
     },
     menuItem: {
         alignItems: 'center',
         flex: 1,
-        gap: 8,
+        gap: 4,
     },
     iconWrapper: {
         width: 56,
