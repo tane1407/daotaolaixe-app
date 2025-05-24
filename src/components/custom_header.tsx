@@ -1,38 +1,36 @@
-import React, {memo, ReactNode} from 'react';
-import {ImageBackground, View, StyleSheet} from 'react-native';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import React, { memo, ReactNode } from 'react';
+import { ImageBackground, View, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CustomText from './custom_text';
-import {NavigationProp, useNavigation} from '@react-navigation/native';
-import {moderateHorizontal, scaleVertical} from '@/utils/responsive';
-import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { moderateHorizontal, scaleVertical } from '@/utils/responsive';
+import { FontFamily, FontSize } from '@/shared/constants/FontStyles';
 import ScaleButton from './scale_button';
-import {Expand} from './expand';
-import {BackIcon, imgs} from '@/assets';
-import {SpaceHorizontal} from '@/shared/constants/Another';
+import { Expand } from './expand';
+import { BackIcon, imgs } from '@/assets';
+import { SpaceHorizontal } from '@/shared/constants/Another';
 
 interface HeaderProp {
   title?: string;
   isShowBtnBack?: boolean;
   iconRight?: ReactNode;
-  children?: ReactNode;
 }
 
 export const CustomHeader = ({
   title = '',
   iconRight,
   isShowBtnBack = true,
-  children,
 }: HeaderProp) => {
   const navigation = useNavigation<NavigationProp<any>>();
   const insets = useSafeAreaInsets();
 
   return (
     <View>
-      <ImageBackground resizeMode="cover" source={imgs.bgrHeader} >
+      <ImageBackground resizeMode="cover" source={imgs.bgrHeader}>
         <View
           style={[
             styles.containerUsefull,
-            {paddingTop: insets.top + scaleVertical(20)},
+            { paddingTop: insets.top + scaleVertical(20) },
           ]}>
           <Expand>
             {isShowBtnBack && (
@@ -47,14 +45,13 @@ export const CustomHeader = ({
               text={title ?? ""}
               fontSize={FontSize.s16}
               fontFamily={FontFamily.bold}
-              style={{textAlign: 'center'}}
+              styles={{ textAlign: 'center' }}
               color="white"
             />
           </View>
 
           <Expand>{iconRight && iconRight}</Expand>
         </View>
-        {children}
       </ImageBackground>
     </View>
   );
