@@ -1,6 +1,8 @@
 import {CustomHeader} from '@/components/custom_header';
 import CustomText from '@/components/custom_text';
 import Divider from '@/components/divider';
+import {FloatingButton} from '@/components/floating_button';
+import Spacer from '@/components/spacer';
 import QandAItem from '@/screens/RoleStudent/QandADetail/components/custom_QandA';
 import Question from '@/screens/RoleStudent/QandADetail/components/custom_question';
 import {SpaceHorizontal} from '@/shared/constants/Another';
@@ -21,12 +23,14 @@ const QuestionHeader = () => {
         }}
       />
       <CustomText text={fake_answer} />
+      <Spacer h={30} />
       <CustomText
         text="Các câu hỏi khác"
         fontFamily={FontFamily.bold}
         fontSize={FontSize.s18}
         color={COLORS.brown}
       />
+      <Spacer h={10} />
     </View>
   );
 };
@@ -44,6 +48,8 @@ export const QandADetailScreen = () => {
         contentContainerStyle={{padding: SpaceHorizontal}}
         ItemSeparatorComponent={() => <Divider style={{marginVertical: 10}} />}
       />
+
+      <FloatingButton />
     </View>
   );
 };

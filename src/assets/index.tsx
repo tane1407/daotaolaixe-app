@@ -36,6 +36,7 @@ import Calendar from "./svg/calendar.svg";
 import Dot from "./svg/dot.svg";
 import ArrowRight from "./svg/arrow_right_filled.svg";
 import PersonChat from "./svg/person_chat.svg";
+import AddQuestion from './svg/add_question.svg';
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -57,11 +58,16 @@ export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
 export const NoImageIcon = wrapSvg(NoImage);
 export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
-export const CheckmarkCircleFilledCompletedIcon = wrapSvg(CheckmarkCircleFilledCompleted);
-export const CheckmarkCircleFilledPendingIcon = wrapSvg(CheckmarkCircleFilledPending);
+export const CheckmarkCircleFilledCompletedIcon = wrapSvg(
+  CheckmarkCircleFilledCompleted,
+);
+export const CheckmarkCircleFilledPendingIcon = wrapSvg(
+  CheckmarkCircleFilledPending,
+);
 export const PersonFilledIcon = wrapSvg(PersonFilled);
 export const CalendarIcon = wrapSvg(Calendar);
 export const DotIcon = wrapSvg(Dot);
 export const ArrowRightIcon = wrapSvg(ArrowRight);
 export const PersonChatIcon = wrapSvg(PersonChat);
+export const AddQuestionIcon = wrapSvg(AddQuestion);
 

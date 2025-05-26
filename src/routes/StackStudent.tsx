@@ -14,10 +14,6 @@ export const StackStudent = () => {
         headerShown: false,
       }}>
       <Stack.Screen
-        name={SCREEN_NAMES_STACK_STUDENT.QandADetail}
-        component={QandADetailScreen}
-      />
-      <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}
       />
@@ -28,6 +24,10 @@ export const StackStudent = () => {
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.Survey}
         component={SurveyScreen}
+      />
+      <Stack.Screen
+        name={SCREEN_NAMES_STACK_STUDENT.QandADetail}
+        component={QandADetailScreen}
       />
     </Stack.Navigator>
   );
