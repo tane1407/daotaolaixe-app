@@ -4,7 +4,7 @@ export const subjectData = {
   teacher: 'Thầy Hoàng Văn Trường',
   examDate: '07/05/2025',
   score: 9,
-  status: 'Đạt',
+  status: 'success', // 'success' | 'pending' | 'failed'
   notes: 'Nếu có ghi chú thì hiện, không có thì ẩn phần ghi chú',
 };
 
