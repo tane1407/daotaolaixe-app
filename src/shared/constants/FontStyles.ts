@@ -15,5 +15,6 @@ export const FontSize = {
   s14: 14,
   s16: 16,
   s18: 18,
-  s24: 24
+  s24: 24,
+  s20: 20,
 };
