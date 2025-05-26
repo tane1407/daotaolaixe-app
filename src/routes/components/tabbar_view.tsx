@@ -12,7 +12,7 @@ const MyTabBarView = (props: BottomTabBarProps) => {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.container, , {paddingBottom: 16 + insets.bottom}]}>
+    <View style={[styles.container, , {paddingBottom: 10 + insets.bottom}]}>
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
         const label = options.title ? options.title : route.name;
@@ -36,9 +36,11 @@ const MyTabBarView = (props: BottomTabBarProps) => {
             key={route.key}
             style={{
               flex: 1,
+              borderColor: COLORS.primary,
+              borderTopWidth: focus ? 1 : 0,
             }}>
             <ScaleButton onPress={onPress}>
-              <View style={{alignItems: 'center'}}>
+              <View style={styles.btnTab}>
                 {icon ? (
                   <View>
                     {icon({
@@ -53,9 +55,9 @@ const MyTabBarView = (props: BottomTabBarProps) => {
 
                 <CustomText
                   text={label}
-                  color={focus ? COLORS.primary : COLORS.inActive}
+                  color={focus ? COLORS.primary : COLORS.txtBlack}
                   fontSize={FontSize.s11}
-                  fontFamily={FontFamily.medium}
+                  fontFamily={FontFamily.bold}
                   moreProp={{numberOfLines: 1}}
                   canScale={false}
                 />
@@ -71,7 +73,6 @@ const MyTabBarView = (props: BottomTabBarProps) => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    paddingTop: 10,
     backgroundColor: COLORS.white,
     // Shadows for iOS
     shadowColor: COLORS.primary,
@@ -80,7 +81,10 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     // Shadows for Android
     elevation: 16,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
   },
+  btnTab: {alignItems: 'center', paddingTop: 10},
 });
 
 export default MyTabBarView;

@@ -1,6 +1,6 @@
-import { NotificationScreen } from "@/screens/RoleStudent/Notification/NotificationScreen";
-import { SCREEN_NAMES_STACK_AUTH } from "@/shared/constants/ScreenNames";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import {LoginScreen} from '@/screens/Authentication/LoginScreen';
+import {SCREEN_NAMES_STACK_AUTH} from '@/shared/constants/ScreenNames';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 const Stack = createNativeStackNavigator();
 
@@ -12,7 +12,7 @@ export const StackAuth = () => {
       }}>
       <Stack.Screen
         name={SCREEN_NAMES_STACK_AUTH.Login}
-        component={NotificationScreen}
+        component={LoginScreen}
       />
     </Stack.Navigator>
   );

@@ -9,4 +9,10 @@ export const COLORS = {
   notificationIcon: "#FA6666",
   gray: "#858585",
   bgr: "#FFFBF0",
+  yellowBorder: '#F4E7DC',
+  blue: '#007BFF',
+  yellowOrange: '#F2A000',
+  border: '#ECD7C5',
+  txtGray: '#858585',
+  blue1: '#0089DC',
 };

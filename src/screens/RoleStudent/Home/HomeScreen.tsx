@@ -1,24 +1,11 @@
-import { View } from 'react-native';
-import { CustomHeader } from '@/components/custom_header';
-import { NotificationIcon } from '@/assets';
-// import {COLORS} from '@/shared/constants/Colors';
-
+import {View} from 'react-native';
 
 export const HomeScreen = () => {
   return (
-    <View style={{flex: 1}}>
-      <CustomHeader
-        title="Quá trình đào tạo"
-        isShowBtnBack={false}
-        iconRight = {<NotificationIcon/>}
-        // iconRight={
-        //   <View style={styles.iconContainer}>
-        //     <NotificationIcon 
-        //      />
-        //   </View>
-        // }
-      />
-    </View>
+    <View
+      style={{
+        flex: 1,
+      }}></View>
   );
 };
 

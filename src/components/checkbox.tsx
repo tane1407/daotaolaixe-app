@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: COLORS.bgrPrimary,
+    borderColor: COLORS.yellowBorder,
     marginRight: 6,
   },
 });
