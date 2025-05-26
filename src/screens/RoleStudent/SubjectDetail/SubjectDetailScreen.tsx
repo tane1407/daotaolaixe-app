@@ -7,7 +7,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import ItemTestHistory from './components/test_history_item';
 import {DocumentTexClockFilledIcon} from '@/assets';
 import {subjectData, testHistory} from '@/shared/mock/fakeSubjectDetail';
-import Divider from '@/components/line';
+import Divider from '@/components/divider';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';

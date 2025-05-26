@@ -8,6 +8,7 @@ export const SCREEN_NAMES_STACK_STUDENT = {
   Account: 'Account',
   SubjectDetailScreen: 'SubjectDetailScreen',
   Survey: 'Survey',
+  QandADetail: 'QandADetail',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {

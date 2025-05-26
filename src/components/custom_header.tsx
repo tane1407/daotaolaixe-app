@@ -39,7 +39,7 @@ export const CustomHeader = ({
         <Expand>
           {isShowBtnBack && (
             <ScaleButton onPress={() => navigation.goBack()}>
-              <BackIcon size={18} />
+              <BackIcon size={16} />
             </ScaleButton>
           )}
         </Expand>
@@ -47,7 +47,7 @@ export const CustomHeader = ({
         <View style={styles.viewTitle}>
           <CustomText
             text={title ?? ''}
-            fontSize={FontSize.s16}
+            fontSize={FontSize.s20}
             fontFamily={FontFamily.bold}
             styles={{textAlign: 'center'}}
             color="white"
