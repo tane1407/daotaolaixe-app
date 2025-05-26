@@ -13,16 +13,16 @@ import { SplashScreen } from '@/screens/Authentication/SplashScreen';
 const Stack = createNativeStackNavigator();
 
 export const MainNavigation = () => {
-  const {role} = useAppSelector(state => state.role);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  // const {role} = useAppSelector(state => state.role);
+  // const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  useEffect(() => {
-    setTimeout(() => setIsCheckingAuth(false), 3000);
-  }, []);
+  // useEffect(() => {
+  //   setTimeout(() => setIsCheckingAuth(false), 3000);
+  // }, []);
 
-  if (isCheckingAuth) {
-    return <SplashScreen />;
-  }
+  // if (isCheckingAuth) {
+  //   return <SplashScreen />;
+  // }
 
   return (
     <NavigationContainer ref={navigationRef}>
@@ -32,7 +32,8 @@ export const MainNavigation = () => {
         backgroundColor={'transparent'}
         hidden={false}
       />
-      {role == null ? (
+      <StackStudent />
+      {/* {role == null ? (
         <StackAuth />
       ) : role?.value == 1 ? (
         <StackTeacher />
@@ -40,7 +41,7 @@ export const MainNavigation = () => {
         <StackStudent />
       ) : role?.value == 3 ? (
         <StackManagement />
-      ) : <></>}
+      ) : <></>} */}
     </NavigationContainer>
   );
 };

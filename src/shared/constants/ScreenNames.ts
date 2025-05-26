@@ -4,6 +4,7 @@ export const SCREEN_NAMES_STACK_STUDENT = {
   AcademicSchedule: 'AcademicSchedule',
   AcademicProgress: 'AcademicProgress',
   Account: 'Account',
+  QandADetail: 'QandADetail',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {
