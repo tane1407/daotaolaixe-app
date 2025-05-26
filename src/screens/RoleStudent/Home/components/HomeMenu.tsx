@@ -3,39 +3,38 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import CustomText from '@/components/custom_text';
 import { FontFamily } from '@/shared/constants/FontStyles';
 import { COLORS } from '@/shared/constants/Colors';
-import {
-    TabHomeSurveyIcon,
-    TabHomeQandAIcon,
-    TabHomeAbsenceIcon,
-    TabHomeMapIcon,
-} from '@/assets';
+import ScaleButton from '@/components/scale_button';
 
-const menuItems = [
-    { label: 'Hỏi - Đáp', icon: TabHomeQandAIcon },
-    { label: 'Thông báo vắng', icon: TabHomeAbsenceIcon },
-    { label: 'Khảo sát', icon: TabHomeSurveyIcon },
-    { label: 'Bản đồ vị trí xe', icon: TabHomeMapIcon },
-];
+interface MenuItem {
+    label: string;
+    icon: React.ElementType; 
+}
 
-const HomeMenu = () => {
+interface HomeMenuProps {
+    menuItems: MenuItem[]; 
+}
+
+const HomeMenu = ({ menuItems }: HomeMenuProps) => {
     return (
         <View style={styles.wrapper}>
             <View style={styles.menuRow}>
                 {menuItems.map((item, idx) => {
                     const Icon = item.icon;
                     return (
-                        <TouchableOpacity style={styles.menuItem} key={idx} activeOpacity={0.7}>
-                            <View style={styles.iconWrapper}>
-                                <Icon width={48} height={48} />
+                        <ScaleButton key={idx}>
+                            <View style={styles.menuItem}>
+                                <View style={styles.iconWrapper}>
+                                    <Icon width={48} height={48} />
+                                </View>
+                                <CustomText
+                                    fontSize={14}
+                                    fontFamily={FontFamily.bold}
+                                    styles={styles.menuLabel}
+                                >
+                                    {item.label}
+                                </CustomText>
                             </View>
-                            <CustomText
-                                fontSize={14}
-                                fontFamily={FontFamily.bold}
-                                styles={styles.menuLabel}
-                            >
-                                {item.label}
-                            </CustomText>
-                        </TouchableOpacity>
+                        </ScaleButton>
                     );
                 })}
             </View>
@@ -49,18 +48,11 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 16,
         borderTopRightRadius: 16,
         paddingVertical: 16,
-        paddingHorizontal: 16,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 2,
-        borderBottomWidth: 1,
-        borderBottomColor: '#FCECCC',
-        marginTop: 10, 
-        zIndex: 10,
-      },
-      
+        paddingHorizontal: 14,
+        marginTop: -10,
+        zIndex: 2,
+    },
+
     menuRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -68,7 +60,6 @@ const styles = StyleSheet.create({
     },
     menuItem: {
         alignItems: 'center',
-        flex: 1,
         gap: 4,
     },
     iconWrapper: {

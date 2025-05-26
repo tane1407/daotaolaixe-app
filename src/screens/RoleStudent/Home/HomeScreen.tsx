@@ -1,7 +1,5 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import CustomHeader from '@/components/custom_header';
-import CustomHeaderInfoUser from '@/screens/RoleStudent/Home/components/custom_header_info_user';
 import HomeMenu from '@/screens/RoleStudent/Home/components/HomeMenu';
 import CustomSchedule from '@/screens/RoleStudent/Home/components/custom_schedule';
 import CustomQandA from '@/screens/RoleStudent/Home/components/custom_qanda';
@@ -9,17 +7,34 @@ import CustomText from '@/components/custom_text';
 import Spacer from '@/components/spacer';
 import { COLORS } from '@/shared/constants/Colors';
 import { FontFamily } from '@/shared/constants/FontStyles';
+import { imgs, TabHomeAbsenceIcon, TabHomeMapIcon, TabHomeQandAIcon, TabHomeSurveyIcon } from '@/assets';
+import CustomHomeHeader from '@/screens/RoleStudent/Home/components/CustomHomeHeader';
 
 export const HomeScreen = () => {
+  const menuItems = [
+    { label: 'Hỏi - Đáp', icon: TabHomeQandAIcon },
+    { label: 'Thông báo vắng', icon: TabHomeAbsenceIcon },
+    { label: 'Khảo sát', icon: TabHomeSurveyIcon },
+    { label: 'Bản đồ vị trí xe', icon: TabHomeMapIcon },
+   
+  ];
+  const questionsGroup1 = [
+    { question: "Khi học thực hành lái xe, học viên sẽ học những kiến thức cơ bản nào?", user: "Hoàng Văn Trường", date: "21/04/2025" },
+    { question: "Khi học thực hành lái xe, học viên sẽ học những kiến thức cơ bản nào?", user: "Hoàng Văn Trường", date: "21/04/2025" },
+    { question: "Khi học thực hành lái xe, học viên sẽ học những kiến thức cơ bản nào?", user: "Hoàng Văn Trường", date: "21/04/2025" }
+  ];
   return (
-    <View style={styles.root}>
-      <View style={{ transform: [{ scaleY: 1.5 }] }}>
-        <CustomHeader isShowBtnBack={false} />
-      </View>
-      <CustomHeaderInfoUser />
-      <HomeMenu />
+    <ScrollView style={styles.root}>
+      <CustomHomeHeader
+        avatarUrl={imgs.avatar}  
+        name="Chào Thành"
+        date="Thứ hai, ngày 21/04/2025"
+        notificationCount={4} 
+        isShowBtnBack={false} />
+      
+      <HomeMenu menuItems={menuItems} />
 
-      <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.container}>
         {/* === LỊCH HỌC === */}
         <Spacer h={10} />
         <View style={styles.card}>
@@ -37,18 +52,8 @@ export const HomeScreen = () => {
 
         {/* === HỎI ĐÁP === */}
         <View style={styles.card}>
-          <CustomText styles={styles.sectionTitle}>Hỏi - Đáp</CustomText>
-          <Spacer h={8} />
-          {[...Array(3)].map((_, index) => (
-            <CustomQandA
-              key={index}
-              question="Khi học thực hành lái xe, học viên sẽ học những kiến thức cơ bản nào?"
-              user="Hoàng Văn Trường"
-              date="21/04/2025"
-            />
-          ))}
+          <CustomQandA sectionTitle="Hỏi - Đáp" questions={questionsGroup1} />    
         </View>
-
         <Spacer h={12} />
 
         {/* === BẢN ĐỒ === */}
@@ -59,8 +64,9 @@ export const HomeScreen = () => {
         </View>
 
         <Spacer h={24} />
-      </ScrollView>
+     
     </View>
+    </ScrollView>
   );
 };
 

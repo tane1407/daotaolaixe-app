@@ -4,11 +4,13 @@ export const imgs = {
   splash: require('./img/splash.png'),
   logoApp: require('./img/logo_app.png'),
   bgrHeader: require('./img/bgr_header.png'),
+  avatar: require('./img/avatar.png'),
 };
 
 const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
   <SvgWrapper component={Component} {...props} />;
 
+import TabNotification from "./svg/tab_notification.svg";
 import TabHomeScheduleTime from "./svg/tab_home_schedule_time.svg";
 import TabHomeScheduleRoom from "./svg/tab_home_schedule_room.svg";
 import TabHomeQAMem from "./svg/tab_home_qa_mem.svg";
@@ -64,4 +66,5 @@ export const TabHomeScheduleTimeIcon = wrapSvg(TabHomeScheduleTime);
 export const TabHomeScheduleRoomIcon = wrapSvg(TabHomeScheduleRoom);
 export const TabHomeQAMemIcon = wrapSvg(TabHomeQAMem);
 export const TabHomeQADateIcon = wrapSvg(TabHomeQADate);
+export const TabnotificationIcon = wrapSvg(TabNotification);
 

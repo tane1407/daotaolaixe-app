@@ -6,58 +6,77 @@ import { FontFamily } from '@/shared/constants/FontStyles';
 import { COLORS } from '@/shared/constants/Colors';
 import { TabHomeQADateIcon, TabHomeQAMemIcon } from '@/assets';
 
+// Định nghĩa các props sẽ nhận vào
 interface Props {
-    question: string;
-    user: string;
-    date: string;
+    sectionTitle: string;  // Tiêu đề của nhóm câu hỏi
+    questions: { question: string, user: string, date: string }[]; // Danh sách các câu hỏi
 }
 
-const CustomQnA = ({ question, user, date }: Props) => {
+const CustomQnA = ({ sectionTitle, questions }: Props) => {
     return (
         <View style={styles.container}>
+            {/* Tiêu đề phần "Hỏi - Đáp" */}
             <CustomText
-                fontSize={16}
-                fontFamily={FontFamily.regular}
-                color={COLORS.txtBlack}
-            >
-                {question}
-            </CustomText>
-
-            <Spacer h={8} />
-
-            <View style={styles.metaRow}>
-                <TabHomeQAMemIcon width={16} height={16} />
-                <Spacer w={4} />
-                <CustomText
-                    fontSize={14}
-                    fontFamily={FontFamily.regular}
-                    color={COLORS.lightBlack}
-                >
-                    {user}
-                </CustomText>
-                <View style={styles.dot} />
-                <Spacer w={12} />
-
-                <TabHomeQADateIcon width={16} height={16} />
-                <Spacer w={4} />
-                <CustomText
-                    fontSize={14}
-                    fontFamily={FontFamily.regular}
-                    color={COLORS.lightBlack}
-                >
-                    {date}
-                </CustomText>
-            </View>
-
-            <Spacer h={6} />
-
-            <CustomText
-                fontSize={16}
+                fontSize={18}
                 fontFamily={FontFamily.bold}
-                color={COLORS.blue}
+                color={COLORS.brown}
             >
-                Xem trả lời →
+                {sectionTitle} {/* Tiêu đề của danh sách câu hỏi */}
             </CustomText>
+
+            <Spacer h={10} />
+
+            {/* Danh sách các câu hỏi */}
+            {questions.map((item, index) => (
+                <View key={index} style={styles.questionItem}>
+                    {/* Question Content */}
+                    <CustomText
+                        fontSize={16}
+                        fontFamily={FontFamily.regular}
+                        color={COLORS.txtBlack}
+                    >
+                        {item.question}
+                    </CustomText>
+
+                    <Spacer h={8} />
+
+                    {/* User and Date */}
+                    <View style={styles.metaRow}>
+                        <TabHomeQAMemIcon width={16} height={16} />
+                        <Spacer w={4} />
+                        <CustomText
+                            fontSize={14}
+                            fontFamily={FontFamily.regular}
+                            color={COLORS.lightBlack}
+                        >
+                            {item.user}
+                        </CustomText>
+                        <View style={styles.dot} />
+                        <Spacer w={12} />
+
+                        <TabHomeQADateIcon width={16} height={16} />
+                        <Spacer w={4} />
+                        <CustomText
+                            fontSize={14}
+                            fontFamily={FontFamily.regular}
+                            color={COLORS.lightBlack}
+                        >
+                            {item.date}
+                        </CustomText>
+                    </View>
+
+                    <Spacer h={6} />
+
+                    {/* Xem trả lời link */}
+                    <CustomText
+                        fontSize={16}
+                        fontFamily={FontFamily.bold}
+                        color={COLORS.blue}
+                    >
+                        Xem trả lời →
+                    </CustomText>
+                </View>
+            ))}
         </View>
     );
 };
@@ -65,6 +84,18 @@ const CustomQnA = ({ question, user, date }: Props) => {
 const styles = StyleSheet.create({
     container: {
         paddingVertical: 12,
+    },
+    questionItem: {
+        paddingVertical: 12,
+        backgroundColor: COLORS.white,
+        paddingHorizontal: 16,
+        borderRadius: 8,
+        marginBottom: 10,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+        elevation: 2,
     },
     metaRow: {
         flexDirection: 'row',
@@ -74,10 +105,9 @@ const styles = StyleSheet.create({
         width: 8,
         height: 8,
         borderRadius: 5,
-        backgroundColor:COLORS.bgrPrimary,
+        backgroundColor: COLORS.bgrPrimary,
         marginLeft: 8
-
-      },
+    },
 });
 
 export default CustomQnA;
