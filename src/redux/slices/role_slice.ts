@@ -8,11 +8,11 @@ interface RoleType {
 
 export const ArrayRole: RoleType[] = [
     {
-        value: 1,
+        value: 2,
         label: 'Học viên',
     },
     {
-        value: 2,
+        value: 1,
         label: 'Giáo viên',
     },
     {

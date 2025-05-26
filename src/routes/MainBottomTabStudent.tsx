@@ -7,6 +7,7 @@ import { AcademicProgressScreen } from '@/screens/RoleStudent/AcademicProgress/A
 import { AccountScreen } from '@/screens/RoleStudent/Account/AccountScreen';
 import { AcademicScheduleScreen } from '@/screens/RoleStudent/AcademicSchedule/AcademicScheduleScreen';
 
+
 const Tab = createBottomTabNavigator();
 
 export const MainBottomTabStudent = () => {
@@ -37,6 +38,7 @@ export const MainBottomTabStudent = () => {
           },
         }}
       />
+      
     
       <Tab.Screen
         name={SCREEN_NAMES_STACK_STUDENT.AcademicSchedule}
