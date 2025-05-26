@@ -1,9 +1,10 @@
 import { SCREEN_NAMES_STACK_STUDENT } from "@/shared/constants/ScreenNames";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { MainBottomTabStudent } from "./MainBottomTabStudent";
-import {SubjectDetailScreen} from '@/screens/RoleStudent/SubjectDetail/SubjectDetailScreen';
+import { SubjectDetailScreen } from '@/screens/RoleStudent/SubjectDetail/SubjectDetailScreen';
 import SurveyScreen from '@/screens/RoleStudent/Survey/SurveyScreen';
-import {QandADetailScreen} from '@/screens/RoleStudent/QandADetail/QandADetailScreen';
+import { QandADetailScreen } from '@/screens/RoleStudent/QandADetail/QandADetailScreen';
+import { AbsentNotificationScreen } from "@/screens/RoleStudent/AbsentNotification/AbsentNotificationScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -14,9 +15,13 @@ export const StackStudent = () => {
         headerShown: false,
       }}>
       <Stack.Screen
+        name={SCREEN_NAMES_STACK_STUDENT.AbsentNotification}
+        component={AbsentNotificationScreen}
+      />
+      {/* <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}
-      />
+      /> */}
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.SubjectDetailScreen}
         component={SubjectDetailScreen}
@@ -32,4 +37,3 @@ export const StackStudent = () => {
     </Stack.Navigator>
   );
 };
- 
