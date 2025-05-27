@@ -13,4 +13,5 @@ export const COLORS = {
   border: '#ECD7C5',
   txtGray: '#858585',
   blue1: '#0089DC',
+  yellow1: '#FFF5DC',
 };

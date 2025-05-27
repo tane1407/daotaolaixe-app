@@ -5,9 +5,7 @@ import {COLORS} from '@/shared/constants/Colors';
 import {CustomHeader} from '@/components/custom_header';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import Spacer from '@/components/spacer';
-import {CustomTextInput} from '@/screens/Authentication/components/custom_txtInput';
 import {CustomButton} from '@/components/custom_btn';
-import CalendarIcon from '@/assets/svg/calendar.svg';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {TextInput} from 'react-native-gesture-handler';
 import {CustomWideTextInput} from '@/components/custom_wide_txt_input';
@@ -21,7 +19,7 @@ export const AbsentNotificationScreen = () => {
 
   return (
     <View style={styles.container}>
-      <CustomHeader title="Thông Báo Vắng" isShowBtnBack={false} />
+      <CustomHeader title="Thông Báo Vắng" isShowBtnBack={true} />
       <Spacer h={15} />
       <View style={styles.content}>
         <View>
