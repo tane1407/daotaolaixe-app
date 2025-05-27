@@ -37,6 +37,7 @@ import Dot from "./svg/dot.svg";
 import ArrowRight from "./svg/arrow_right_filled.svg";
 import PersonChat from "./svg/person_chat.svg";
 import AddQuestion from './svg/add_question.svg';
+import Notification from "./svg/bell.svg"
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -56,6 +57,7 @@ export const TabQAndAIcon = wrapSvg(TabQAndA);
 export const TabQAndAActiveIcon = wrapSvg(TabQAndAActive);
 export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
+export const NotificationIcon = wrapSvg(Notification);
 export const NoImageIcon = wrapSvg(NoImage);
 export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
 export const CheckmarkCircleFilledCompletedIcon = wrapSvg(

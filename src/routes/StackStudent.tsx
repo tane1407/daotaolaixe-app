@@ -5,6 +5,7 @@ import { SubjectDetailScreen } from '@/screens/RoleStudent/SubjectDetail/Subject
 import SurveyScreen from '@/screens/RoleStudent/Survey/SurveyScreen';
 import { QandADetailScreen } from '@/screens/RoleStudent/QandADetail/QandADetailScreen';
 import { AbsentNotificationScreen } from "@/screens/RoleStudent/AbsentNotification/AbsentNotificationScreen";
+import NotificationScreen from "@/screens/RoleStudent/Notification/NotificationScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -14,6 +15,10 @@ export const StackStudent = () => {
       screenOptions={{
         headerShown: false,
       }}>
+      <Stack.Screen
+        name={SCREEN_NAMES_STACK_STUDENT.Notification}
+        component={NotificationScreen}
+      />
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}

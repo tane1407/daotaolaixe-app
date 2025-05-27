@@ -56,7 +56,7 @@ export const AbsentNotificationScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bgrPrimary,
+    backgroundColor: COLORS.bgr,
   },
   content: {
     flex: 1,

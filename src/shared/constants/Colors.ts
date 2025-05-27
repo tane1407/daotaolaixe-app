@@ -5,11 +5,12 @@ export const COLORS = {
   backDrop: 'rgba(0,0,0,0.4)',
   white: '#FFFFFF',
   brown: '#73190F',
+  notificationIcon: '#FA6666',
+  bgr: '#FFFBF0',
   yellowBorder: '#F4E7DC',
   blue: '#007BFF',
   yellowOrange: '#F2A000',
   border: '#ECD7C5',
   txtGray: '#858585',
-  bgrPrimary: '#FFFBF0',
   blue1: '#0089DC',
 };

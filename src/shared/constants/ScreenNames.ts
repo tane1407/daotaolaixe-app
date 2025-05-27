@@ -1,5 +1,3 @@
-import {SubjectDetailScreen} from '@/screens/RoleStudent/SubjectDetail/SubjectDetailScreen';
-
 export const SCREEN_NAMES_STACK_STUDENT = {
   MainBottomTab: 'MainBottomTab',
   Home: 'Home',
@@ -9,7 +7,8 @@ export const SCREEN_NAMES_STACK_STUDENT = {
   SubjectDetailScreen: 'SubjectDetailScreen',
   Survey: 'Survey',
   QandADetail: 'QandADetail',
-  AbsentNotification: 'AbsentNotification'
+  AbsentNotification: 'AbsentNotification',
+  Notification: 'Notification',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {
