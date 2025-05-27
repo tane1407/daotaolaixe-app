@@ -48,6 +48,7 @@ import ArrowRight from "./svg/arrow_right_filled.svg";
 import PersonChat from "./svg/person_chat.svg";
 import AddQuestion from './svg/add_question.svg';
 import Notification from "./svg/bell.svg"
+import Search from './svg/search.svg';
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -92,4 +93,5 @@ export const DotIcon = wrapSvg(Dot);
 export const ArrowRightIcon = wrapSvg(ArrowRight);
 export const PersonChatIcon = wrapSvg(PersonChat);
 export const AddQuestionIcon = wrapSvg(AddQuestion);
+export const SearchIcon = wrapSvg(Search);
 

@@ -1,10 +1,9 @@
 import CustomText from '@/components/custom_text';
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
-import {moderateVertical} from '@/utils/responsive';
+import {moderateVertical, normalize} from '@/utils/responsive';
 import {forwardRef} from 'react';
 import {StyleSheet, TextInput, TextInputProps, View} from 'react-native';
-
 
 interface CustomWideTextInputProps {
   title?: string;
@@ -60,8 +59,9 @@ const styles = StyleSheet.create({
   },
   input: {
     fontFamily: FontFamily.medium,
-    fontSize: 14,
+    fontSize: normalize(FontSize.s16),
     padding: 0,
+    color: COLORS.txtBlack,
   },
   multilineInput: {
     height: moderateVertical(250),

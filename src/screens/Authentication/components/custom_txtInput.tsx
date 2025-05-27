@@ -1,9 +1,16 @@
 import {EyeIcon, EyeOffIcon} from '@/assets';
 import ScaleButton from '@/components/scale_button';
 import {COLORS} from '@/shared/constants/Colors';
-import {FontFamily} from '@/shared/constants/FontStyles';
+import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import {normalize} from '@/utils/responsive';
 import {forwardRef, useState} from 'react';
-import {StyleSheet, TextInput, TextInputProps, View} from 'react-native';
+import {
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  View,
+  ViewStyle,
+} from 'react-native';
 
 interface CustomTextInputProps {
   iconRight?: React.ReactNode;
@@ -11,6 +18,7 @@ interface CustomTextInputProps {
   placeholder?: string;
   isSecurityMode?: boolean;
   moreProps?: TextInputProps;
+  moreStyles?: ViewStyle;
 }
 
 export const CustomTextInput = forwardRef<TextInput, CustomTextInputProps>(
@@ -21,13 +29,14 @@ export const CustomTextInput = forwardRef<TextInput, CustomTextInputProps>(
       placeholder,
       isSecurityMode = false,
       moreProps,
+      moreStyles,
     }: CustomTextInputProps,
     ref,
   ) => {
     const [isSecure, setIsSecure] = useState(isSecurityMode);
 
     return (
-      <View style={styles.inputContainer}>
+      <View style={[styles.inputContainer, moreStyles]}>
         {iconLeft}
         <TextInput
           ref={ref}
@@ -70,5 +79,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
-  input: {flex: 1, fontFamily: FontFamily.medium, paddingLeft: 10},
+  input: {
+    flex: 1,
+    fontFamily: FontFamily.medium,
+    paddingLeft: 10,
+    fontSize: normalize(FontSize.s16),
+  },
 });

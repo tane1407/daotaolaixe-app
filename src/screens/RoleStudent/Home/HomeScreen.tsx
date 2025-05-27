@@ -19,7 +19,7 @@ const menuItems = [
   {
     label: 'Hỏi - Đáp',
     icon: TabHomeQandAIcon,
-    screenName: SCREEN_NAMES_STACK_STUDENT.Home,
+    screenName: SCREEN_NAMES_STACK_STUDENT.QandA,
   },
   {
     label: `Thông báo\nvắng`,

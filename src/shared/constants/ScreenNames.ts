@@ -9,6 +9,7 @@ export const SCREEN_NAMES_STACK_STUDENT = {
   QandADetail: 'QandADetail',
   AbsentNotification: 'AbsentNotification',
   Notification: 'Notification',
+  QandA: 'QandA',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {
