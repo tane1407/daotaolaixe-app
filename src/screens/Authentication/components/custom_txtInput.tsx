@@ -1,42 +1,45 @@
-import {EyeIcon, EyeOffIcon, TabAccountIcon} from '@/assets';
+import {EyeIcon, EyeOffIcon} from '@/assets';
 import ScaleButton from '@/components/scale_button';
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily} from '@/shared/constants/FontStyles';
-import {memo, useState} from 'react';
+import {forwardRef, useState} from 'react';
 import {StyleSheet, TextInput, TextInputProps, View} from 'react-native';
 
 interface CustomTextInputProps {
   iconRight?: React.ReactNode;
   iconLeft?: React.ReactNode;
   placeholder?: string;
-  value?: string;
-  onChangeText?: (text: string) => void;
   isSecurityMode?: boolean;
   moreProps?: TextInputProps;
 }
 
-export const CustomTextInput = memo(
-  ({
-    iconRight,
-    iconLeft,
-    placeholder,
-    value,
-    onChangeText,
-    isSecurityMode = false,
-    moreProps,
-  }: CustomTextInputProps) => {
+export const CustomTextInput = forwardRef<TextInput, CustomTextInputProps>(
+  (
+    {
+      iconRight,
+      iconLeft,
+      placeholder,
+      isSecurityMode = false,
+      moreProps,
+    }: CustomTextInputProps,
+    ref,
+  ) => {
     const [isSecure, setIsSecure] = useState(isSecurityMode);
 
     return (
       <View style={styles.inputContainer}>
         {iconLeft}
         <TextInput
+          ref={ref}
           style={styles.input}
           placeholder={placeholder}
-          value={value}
-          onChangeText={onChangeText}
           selectionColor={COLORS.primary}
           allowFontScaling={false}
+          onChangeText={text => {
+            if (typeof ref !== 'function' && ref?.current) {
+              ref.current.setNativeProps({text: text.trim()});
+            }
+          }}
           {...moreProps}
         />
         {iconRight}
@@ -61,7 +64,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 8,
     backgroundColor: COLORS.white,
-    borderColor: COLORS.bgrPrimary,
+    borderColor: COLORS.yellowBorder,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,

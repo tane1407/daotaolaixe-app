@@ -4,7 +4,6 @@ export const imgs = {
   splash: require('./img/splash.png'),
   logoApp: require('./img/logo_app.png'),
   bgrHeader: require('./img/bgr_header.png'),
-  avatar: require('./img/avatar.png'),
 };
 
 const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
@@ -20,24 +19,35 @@ import TabHomeAvatar from "./svg/tab_home_avatar.svg";
 import TabHomeAbsence from "./svg/tab_home_absence.svg";
 import TabHomeSurvey from "./svg/tab_home_survey.svg";
 import TabHomeMap from "./svg/tab_home_map.svg";
-import TabHome from "./svg/tab_home.svg";
-import TabAcademicProgress from "./svg/tab_academic_progress.svg";
-import TabAcademicSchedule from "./svg/tab_academic_schedule.svg";
-import TabAccount from "./svg/tab_account.svg";
-import TabHomeActive from "./svg/tab_home_active.svg";
-import TabAcademicProgressActive from "./svg/tab_academic_progress_active.svg";
-import TabAcademicScheduleActive from "./svg/tab_academic_schedule_active.svg";
-import TabAccountActive from "./svg/tab_account_active.svg";
-import Back from "./svg/back.svg";
-import Password from "./svg/password.svg";
-import Eye from "./svg/eye.svg";
-import EyeOff from "./svg/eye_off.svg";
-import TabStatistics from "./svg/tab_statistics.svg";
-import TabStatisticsActive from "./svg/tab_statistics_active.svg";
-import TabQAndA from "./svg/tab_question_and_answer.svg";
-import TabQAndAActive from "./svg/tab_question_and_answer_active.svg";
-import TabSurvey from "./svg/tab_survey.svg";
-import TabSurveyActive from "./svg/tab_survey_active.svg";
+import TabHome from './svg/tab_home.svg';
+import TabAcademicProgress from './svg/tab_academic_progress.svg';
+import TabAcademicSchedule from './svg/tab_academic_schedule.svg';
+import TabAccount from './svg/tab_account.svg';
+import TabHomeActive from './svg/tab_home_active.svg';
+import TabAcademicProgressActive from './svg/tab_academic_progress_active.svg';
+import TabAcademicScheduleActive from './svg/tab_academic_schedule_active.svg';
+import TabAccountActive from './svg/tab_account_active.svg';
+import Back from './svg/back.svg';
+import Password from './svg/password.svg';
+import Eye from './svg/eye.svg';
+import EyeOff from './svg/eye_off.svg';
+import TabStatistics from './svg/tab_statistics.svg';
+import TabStatisticsActive from './svg/tab_statistics_active.svg';
+import TabQAndA from './svg/tab_question_and_answer.svg';
+import TabQAndAActive from './svg/tab_question_and_answer_active.svg';
+import TabSurvey from './svg/tab_survey.svg';
+import TabSurveyActive from './svg/tab_survey_active.svg';
+import NoImage from './svg/no_image.svg';
+import DocumentTexClockFilled from './svg/document_text_clock_filled.svg';
+import CheckmarkCircleFilledCompleted from './svg/checkmark_circle_filled_completed.svg';
+import CheckmarkCircleFilledPending from './svg/checkmark_circle_filled_pending.svg';
+import PersonFilled from './svg/person_filled.svg';
+import Calendar from "./svg/calendar.svg";
+import Dot from "./svg/dot.svg";
+import ArrowRight from "./svg/arrow_right_filled.svg";
+import PersonChat from "./svg/person_chat.svg";
+import AddQuestion from './svg/add_question.svg';
+import Notification from "./svg/bell.svg"
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -67,4 +77,19 @@ export const TabHomeScheduleRoomIcon = wrapSvg(TabHomeScheduleRoom);
 export const TabHomeQAMemIcon = wrapSvg(TabHomeQAMem);
 export const TabHomeQADateIcon = wrapSvg(TabHomeQADate);
 export const TabnotificationIcon = wrapSvg(TabNotification);
+export const NotificationIcon = wrapSvg(Notification);
+export const NoImageIcon = wrapSvg(NoImage);
+export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
+export const CheckmarkCircleFilledCompletedIcon = wrapSvg(
+  CheckmarkCircleFilledCompleted,
+);
+export const CheckmarkCircleFilledPendingIcon = wrapSvg(
+  CheckmarkCircleFilledPending,
+);
+export const PersonFilledIcon = wrapSvg(PersonFilled);
+export const CalendarIcon = wrapSvg(Calendar);
+export const DotIcon = wrapSvg(Dot);
+export const ArrowRightIcon = wrapSvg(ArrowRight);
+export const PersonChatIcon = wrapSvg(PersonChat);
+export const AddQuestionIcon = wrapSvg(AddQuestion);
 

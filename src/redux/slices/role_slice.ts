@@ -7,19 +7,19 @@ interface RoleType {
 }
 
 export const ArrayRole: RoleType[] = [
-    {
-        value: 1,
-        label: 'Học viên',
-    },
-    {
-        value: 2,
-        label: 'Giáo viên',
-    },
-    {
-        value: 3,
-        label: 'Ban giám hiệu',
-    },
-]
+  {
+    value: 1,
+    label: 'Giáo viên',
+  },
+  {
+    value: 2,
+    label: 'Học viên',
+  },
+  {
+    value: 3,
+    label: 'Ban giám hiệu',
+  },
+];
 
 interface CounterState {
   role: RoleType | null

@@ -4,6 +4,11 @@ export const SCREEN_NAMES_STACK_STUDENT = {
   AcademicSchedule: 'AcademicSchedule',
   AcademicProgress: 'AcademicProgress',
   Account: 'Account',
+  SubjectDetailScreen: 'SubjectDetailScreen',
+  Survey: 'Survey',
+  QandADetail: 'QandADetail',
+  AbsentNotification: 'AbsentNotification',
+  Notification: 'Notification',
 };
 
 export const SCREEN_NAMES_STACK_TEACHER = {
@@ -23,4 +28,4 @@ export const SCREEN_NAMES_STACK_MANAGEMENT = {
 
 export const SCREEN_NAMES_STACK_AUTH = {
   Login: 'Login',
-}
+};

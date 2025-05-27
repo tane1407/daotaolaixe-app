@@ -43,7 +43,7 @@ const generateFontWeightInIos = (fontFamily: string) => {
 
 const CustomText = ({
   text = '',
-  fontSize = 14,
+  fontSize = 16,
   fontFamily = FontFamily.regular,
   color = COLORS.txtBlack,
   styles,

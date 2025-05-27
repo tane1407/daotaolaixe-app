@@ -17,6 +17,8 @@
     "date-fns": "^4.1.0",
     "react": "19.0.0",
     "react-native": "0.78.2",
+    "react-native-date-picker": "^5.0.12",
+    "react-native-fast-image": "^8.6.3",
     "react-native-gesture-handler": "^2.25.0",
     "react-native-reanimated": "^3.17.5",
     "react-native-safe-area-context": "^5.4.0",
