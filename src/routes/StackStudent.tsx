@@ -15,13 +15,9 @@ export const StackStudent = () => {
         headerShown: false,
       }}>
       <Stack.Screen
-        name={SCREEN_NAMES_STACK_STUDENT.AbsentNotification}
-        component={AbsentNotificationScreen}
-      />
-      {/* <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}
-      /> */}
+      />
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.SubjectDetailScreen}
         component={SubjectDetailScreen}
@@ -33,6 +29,10 @@ export const StackStudent = () => {
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.QandADetail}
         component={QandADetailScreen}
+      />
+      <Stack.Screen
+        name={SCREEN_NAMES_STACK_STUDENT.AbsentNotification}
+        component={AbsentNotificationScreen}
       />
     </Stack.Navigator>
   );

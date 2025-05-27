@@ -1,70 +1,72 @@
-import React from 'react';
-import {
-    StyleSheet,
-    View,
-} from 'react-native';
-import { moderateVertical } from '@/utils/responsive';
-import { COLORS } from '@/shared/constants/Colors';
-import { CustomHeader } from '@/components/custom_header';
-import { SpaceHorizontal } from '@/shared/constants/Another';
+import React, {useRef} from 'react';
+import {StyleSheet, View} from 'react-native';
+import {moderateVertical} from '@/utils/responsive';
+import {COLORS} from '@/shared/constants/Colors';
+import {CustomHeader} from '@/components/custom_header';
+import {SpaceHorizontal} from '@/shared/constants/Another';
 import Spacer from '@/components/spacer';
-import { CustomTextInput } from '@/screens/Authentication/components/custom_txtInput';
-import { CustomButton } from '@/components/custom_btn';
+import {CustomTextInput} from '@/screens/Authentication/components/custom_txtInput';
+import {CustomButton} from '@/components/custom_btn';
 import CalendarIcon from '@/assets/svg/calendar.svg';
-import { CustomWideTextInput } from './components/custom_wide_txt_input';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {TextInput} from 'react-native-gesture-handler';
+import {CustomWideTextInput} from '@/components/custom_wide_txt_input';
+import {PickDate} from '@/components/pick_date';
+import {useGenericState} from '@/hooks/useGenericState';
 
 export const AbsentNotificationScreen = () => {
-    return (
-        <SafeAreaView style={styles.container} edges={['bottom']}>
-            <CustomHeader
-                title="Thông Báo Vắng"
-                isShowBtnBack={false}
-                stylesHeader={{ height: moderateVertical(100) }}
-            />
-            <Spacer h={moderateVertical(15)} />
-            <View style={styles.Content}>
-                <View>
-                    <CustomTextInput
-                        placeholder="Thời gian"
-                        iconRight={<CalendarIcon />}
-                        isSecurityMode={false}
+  const insets = useSafeAreaInsets();
+  const refInputReason = useRef<TextInput>(null);
+  const dateAbsent = useGenericState<Date | null>(null);
 
-                    />
+  return (
+    <View style={styles.container}>
+      <CustomHeader title="Thông Báo Vắng" isShowBtnBack={false} />
+      <Spacer h={15} />
+      <View style={styles.content}>
+        <View>
+          <PickDate
+            value={dateAbsent.value}
+            onChooseItem={dateAbsent.handleChangeValue}
+          />
 
-                    <Spacer h={moderateVertical(15)} />
+          <Spacer h={moderateVertical(15)} />
 
-                    <CustomWideTextInput
-                        title="Lý do *"
-                        placeholder="Nhập lý do..."
-                        moreProps={{
-                            multiline: true,
-                            numberOfLines: 7,
-                            textAlignVertical: 'top', // Đảm bảo placeholder ở trên cùng cho multiline trên Android
-                        }}
-                    />
-                </View>
+          <CustomWideTextInput
+            ref={refInputReason}
+            title="Lý do *"
+            placeholder="Nhập lý do..."
+          />
+        </View>
+      </View>
 
-                <View>
-                    <CustomButton
-                        title="Gửi"
-                        onPress={() => { }}
-                    />
-                </View>
-            </View>
-        </SafeAreaView>
-    );
+      <View
+        style={[
+          styles.viewWrapBtn,
+          {
+            paddingBottom: insets.bottom ?? 15,
+          },
+        ]}>
+        <CustomButton title="Gửi" onPress={() => {}} />
+      </View>
+    </View>
+  );
 };
 
-
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: COLORS.white,
-    },
-    Content: {
-        flexGrow: 1, 
-        justifyContent: 'space-between',
-        paddingHorizontal: SpaceHorizontal,
-    },
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.bgrPrimary,
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: SpaceHorizontal,
+  },
+  viewWrapBtn: {
+    backgroundColor: COLORS.white,
+    borderTopWidth: 1,
+    borderColor: COLORS.yellowBorder,
+    paddingHorizontal: SpaceHorizontal,
+    paddingTop: 15,
+  },
 });
