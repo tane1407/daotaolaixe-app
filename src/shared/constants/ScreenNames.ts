@@ -15,6 +15,7 @@ export const SCREEN_NAMES_STACK_TEACHER = {
   Home: 'Home',
   TrainingProgress: 'TrainingProgress',
   Account: 'Account',
+  Practice: 'Practice'
 };
 
 export const SCREEN_NAMES_STACK_MANAGEMENT = {

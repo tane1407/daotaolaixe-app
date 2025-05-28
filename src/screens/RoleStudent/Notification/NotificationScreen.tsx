@@ -71,7 +71,7 @@ export const NotificationScreen = () => {
         contentContainerStyle={styles.layout}
         data={notifications}
         keyExtractor={item => item.id.toString()}
-        ItemSeparatorComponent={()=><Spacer h={8}/>}
+        ItemSeparatorComponent={() => <Spacer h={8}/>}
         renderItem={({item}) => (
           <ItemNotification
             title={item.title}

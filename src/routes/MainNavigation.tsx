@@ -23,7 +23,7 @@ export const MainNavigation = () => {
 
   return (
     <NavigationContainer ref={navigationRef}>
-      <StackStudent />
+      <StackTeacher />
       {/* {role == null ? (
         <StackAuth />
       ) : role?.value == 1 ? (
