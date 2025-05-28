@@ -5,7 +5,7 @@ export const COLORS = {
   backDrop: 'rgba(0,0,0,0.4)',
   white: '#FFFFFF',
   brown: '#73190F',
-  notificationIcon: '#FA6666',
+  red: '#FA6666',
   bgr: '#FFFBF0',
   yellowBorder: '#F4E7DC',
   blue: '#007BFF',
@@ -15,6 +15,4 @@ export const COLORS = {
   blue1: '#0089DC',
   yellow1: '#FFF5DC',
   green: '#00B73E',
-  red: '#FA6666',
-  redPending: '#F4E7DC',
 };

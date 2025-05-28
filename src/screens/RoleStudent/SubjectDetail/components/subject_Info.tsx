@@ -11,7 +11,7 @@ interface Props {
   teacher: string;
   date: string;
   score: number;
-  status: 'success' | 'pending' | 'failed';
+  status: string;
   note: string;
 }
 
@@ -23,19 +23,6 @@ export default function SubjectInfo({
   status,
   note,
 }: Props) {
-  const getStatusText = (
-    statusType: 'success' | 'pending' | 'failed',
-  ): string => {
-    switch (statusType) {
-      case 'success':
-        return 'Đạt';
-      case 'pending':
-        return 'Chờ kiểm tra';
-      case 'failed':
-        return 'Chưa đạt';
-    }
-  };
-
   return (
     <View style={styles.container}>
       <CustomText styles={styles.subject}>{subject}</CustomText>
@@ -44,7 +31,7 @@ export default function SubjectInfo({
       <RowText
         label={'Ngày kiếm tra:'}
         value={date}
-        valueStyle={{color: '#0089DC'}}
+        valueStyle={{color: COLORS.blue, fontFamily: FontFamily.bold}}
       />
       <RowText
         label={'Điểm:'}
@@ -52,17 +39,14 @@ export default function SubjectInfo({
         valueStyle={{fontFamily: FontFamily.bold}}
       />
 
-      <RowTextStatus
-        label="Trạng thái"
-        text={getStatusText(status)}
-        status={status}
-      />
+      <RowTextStatus label="Trạng thái: " value={'Đợi'} status={'pending'} />
 
       {note && (
-        <>
-          <CustomText styles={styles.label}>Ghi chú:</CustomText>
-          <CustomText styles={styles.note}>{note}</CustomText>
-        </>
+        <RowText
+          label={'Ghi chú: '}
+          value={note}
+          containerStyle={{marginBottom: 0}}
+        />
       )}
     </View>
   );

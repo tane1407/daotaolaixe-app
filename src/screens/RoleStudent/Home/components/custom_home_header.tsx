@@ -5,13 +5,13 @@ import CustomText from '@/components/custom_text';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import {TabnotificationIcon} from '@/assets';
-import {normalize} from '@/utils/responsive';
+import {moderateHorizontal, normalize} from '@/utils/responsive';
 import ScaleButton from '@/components/scale_button';
 import {imgs} from '@/assets';
 import UniImage from '@/components/uni_image';
 import {COLORS} from '@/shared/constants/Colors';
-import {  NavigationProp, useNavigation } from '@react-navigation/native';
-import { SCREEN_NAMES_STACK_STUDENT } from '@/shared/constants/ScreenNames';
+import {NavigationProp, useNavigation} from '@react-navigation/native';
+import {SCREEN_NAMES_STACK_STUDENT} from '@/shared/constants/ScreenNames';
 
 interface HeaderProp {
   date: string;
@@ -50,7 +50,10 @@ export const CustomHomeHeader = ({
           </View>
 
           {/* Notification Icon */}
-          <ScaleButton onPress={() => navigation.navigate(SCREEN_NAMES_STACK_STUDENT.Notification)}>
+          <ScaleButton
+            onPress={() =>
+              navigation.navigate(SCREEN_NAMES_STACK_STUDENT.Notification)
+            }>
             <TabnotificationIcon size={24} />
             {isShowNotification && (
               <View style={styles.notificationBadge}>
@@ -94,12 +97,12 @@ const styles = StyleSheet.create({
 
   notificationBadge: {
     position: 'absolute',
-    top: -5,
+    top: -8,
     right: -5,
-    backgroundColor: COLORS.notificationIcon,
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    backgroundColor: COLORS.red,
+    width: moderateHorizontal(18),
+    aspectRatio: 1,
+    borderRadius: 100,
     justifyContent: 'center',
     alignItems: 'center',
   },
