@@ -14,4 +14,7 @@ export const COLORS = {
   txtGray: '#858585',
   blue1: '#0089DC',
   yellow1: '#FFF5DC',
+  green: '#00B73E',
+  red: '#FA6666',
+  redPending: '#F4E7DC',
 };
