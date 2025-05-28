@@ -1,10 +1,12 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {FlatList, View, StyleSheet} from 'react-native';
 import {CustomHeader} from '@/components/custom_header';
 import {ItemPractice} from './components/ItemPractice';
 import Spacer from '@/components/spacer';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import ConfirmButton from './components/ConfirmButton';
+import SuccessModal from './components/SuccessComfirm'; // Import đúng đường dẫn
+
 
 const practices = [
   {
@@ -49,9 +51,14 @@ const practices = [
   },
 ];
 export const PracticeScreen = () => {
+  const [modalVisible, setModalVisible] = useState(false);
   const handleConfirm = () => {
-    // Xử lý xác nhận ở đây (ví dụ: gọi API hoặc hiển thị alert)
-    console.log('Xác nhận đăng ký thực hành');
+    // Xử lý logic xác nhận ở đây (gọi API nếu cần)
+    // Hiển thị modal
+    setModalVisible(true);
+
+    // Ẩn modal sau 2–3 giây (tuỳ ý)
+    setTimeout(() => setModalVisible(false), 2000);
   };
   return (
     <View style={styles.container}>
@@ -72,7 +79,9 @@ export const PracticeScreen = () => {
           />
         )}
       />
-      <ConfirmButton onPress={handleConfirm} />
+            <ConfirmButton onPress={handleConfirm} />
+
+      <SuccessModal visible={modalVisible} onClose={() => setModalVisible(false)} />
     </View>
   );
 };
