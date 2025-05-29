@@ -1,8 +1,7 @@
 import { SCREEN_NAMES_STACK_TEACHER } from "@/shared/constants/ScreenNames";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { MainBottomTabTeacher } from "./MainBottomTabTeacher";
-import {GroupDetailScreen} from '@/screens/RoleTeacher/PracticeGroup_GroupDetail/GroupDetailScreen'
-
+import {DetailGroupPracticeScreen} from '@/screens/RoleTeacher/DetailPracticeGroup/DetailGroupPracticeScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -14,14 +13,13 @@ export const StackTeacher = () => {
       }}>
       <Stack.Screen
         name={SCREEN_NAMES_STACK_TEACHER.MainBottomTab}
-        component={GroupDetailScreen}
+        component={DetailGroupPracticeScreen}
       />
 
       {/* <Stack.Screen
         name={SCREEN_NAMES_STACK_TEACHER.MainBottomTab}
         component={MainBottomTabTeacher}
       /> */}
-      
     </Stack.Navigator>
   );
 };

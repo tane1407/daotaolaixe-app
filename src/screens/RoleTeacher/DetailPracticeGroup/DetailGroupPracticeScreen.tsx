@@ -41,10 +41,11 @@ const studentInfoData = [
   { key: '5', name: 'Nguyễn Hữu Nghĩa', phone: '0462033006149', state: 2 },
 ];
 
-export const GroupDetailScreen = () => {
+export const DetailGroupPracticeScreen = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <CustomHeader title="Chi tiết nhóm thực hành" isShowBtnBack={false} />
+      <CustomHeader title="Chi tiết nhóm thực hành" />
+
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.box}>
           <CustomText
@@ -58,8 +59,8 @@ export const GroupDetailScreen = () => {
 
           <FlatList
             data={groupItemsData}
-            keyExtractor={(item) => item.key}
-            renderItem={({ item }) => (
+            keyExtractor={item => item.key}
+            renderItem={({item}) => (
               <InfoRow label={item.label} value={item.value} />
             )}
             scrollEnabled={false}
@@ -75,14 +76,13 @@ export const GroupDetailScreen = () => {
               color={COLORS.blue}
               text="  Danh sách học viên"
               fontFamily={FontFamily.bold}
-              
             />
           </View>
 
           <FlatList
             data={studentInfoData}
-            keyExtractor={(item) => item.key}
-            renderItem={({ item }) => (
+            keyExtractor={item => item.key}
+            renderItem={({item}) => (
               <StudentInfo
                 avatar
                 name={item.name}
