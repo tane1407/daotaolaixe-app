@@ -7,6 +7,7 @@ import {QandADetailScreen} from '@/screens/RoleStudent/QandADetail/QandADetailSc
 import {AbsentNotificationScreen} from '@/screens/RoleStudent/AbsentNotification/AbsentNotificationScreen';
 import NotificationScreen from '@/screens/RoleStudent/Notification/NotificationScreen';
 import {QandAScreen} from '@/screens/RoleStudent/QandA/QandAScreen';
+import NotificationDetailScreen from '@/screens/RoleStudent/Notification/NotificationDetailScreen';
 
 
 const Stack = createNativeStackNavigator();
@@ -17,7 +18,7 @@ export const StackStudent = () => {
       screenOptions={{
         headerShown: false,
       }}>
-      <Stack.Screen
+      {/* <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}
       />
@@ -36,15 +37,19 @@ export const StackStudent = () => {
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.AbsentNotification}
         component={AbsentNotificationScreen}
-      />
+      /> */}
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.Notification}
         component={NotificationScreen}
       />
       <Stack.Screen
+        name={SCREEN_NAMES_STACK_STUDENT.NotificationDetail}
+        component={NotificationDetailScreen}
+      />
+      {/* <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.QandA}
         component={QandAScreen}
-      />
+      /> */}
     </Stack.Navigator>
   );
 };

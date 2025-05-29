@@ -47,7 +47,7 @@ export const CustomHeader = ({
         <View style={styles.viewTitle}>
           <CustomText
             text={title ?? ''}
-            fontSize={FontSize.s18}
+            fontSize={FontSize.s20}
             fontFamily={FontFamily.bold}
             styles={{textAlign: 'center'}}
             color="white"

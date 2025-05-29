@@ -1,38 +1,42 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import {View, StyleSheet, TouchableOpacity} from 'react-native';
 import CustomText from '@/components/custom_text';
-import { NotificationIcon } from '@/assets';
-import { FontFamily, FontSize } from '@/shared/constants/FontStyles';
-import { COLORS } from '@/shared/constants/Colors';
+import {NotificationIcon} from '@/assets';
+import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import {COLORS} from '@/shared/constants/Colors';
 
 interface ItemNotificationProps {
   title: string;
   content: string;
   time: string;
+  onPress: () => void;
 }
 
 export const ItemNotification = ({
   title,
   content,
   time,
+  onPress,
 }: ItemNotificationProps) => {
   return (
-    <View style={styles.card}>
-      <View style={styles.icon}>
-        <NotificationIcon />
+    <TouchableOpacity onPress={onPress}>
+      <View style={styles.card}>
+        <View style={styles.icon}>
+          <NotificationIcon width={20} height={20} />
+        </View>
+        <View style={styles.content}>
+          <CustomText fontFamily={FontFamily.bold} fontSize={FontSize.s16}>
+            {title}
+          </CustomText>
+          <CustomText fontSize={FontSize.s16} moreProp={{numberOfLines: 2}}>
+            {content}
+          </CustomText>
+          <CustomText color={COLORS.txtGray} fontSize={FontSize.s14}>
+            {time}
+          </CustomText>
+        </View>
       </View>
-      <View style={styles.content}>
-        <CustomText fontFamily={FontFamily.bold} fontSize={FontSize.s16}>
-          {title}
-        </CustomText>
-        <CustomText fontSize={FontSize.s16} moreProp={{numberOfLines: 2}}>
-          {content}
-        </CustomText>
-        <CustomText color={COLORS.txtGray} fontSize={FontSize.s14}>
-          {time}
-        </CustomText>
-      </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
