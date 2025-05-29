@@ -24,12 +24,12 @@ export const NotificationDetailScreen = () => {
           <CustomText
             fontFamily={FontFamily.bold}
             fontSize={FontSize.s18}
-            text="Thời gian bảo lưu khóa học"
+            text={notification.title}
           />
           <CustomText
             fontSize={FontSize.s14}
             color={COLORS.txtGray}
-            text="09:00 - 02/04/2025"
+             text={notification.time}
           />
         </View>
         <View>
