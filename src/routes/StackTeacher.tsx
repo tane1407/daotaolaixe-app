@@ -12,12 +12,12 @@ export const StackTeacher = () => {
         headerShown: false,
       }}>
       <Stack.Screen
-        name={SCREEN_NAMES_STACK_TEACHER.Practice}
-        component={PracticeScreen}
-      />
-      <Stack.Screen
         name={SCREEN_NAMES_STACK_TEACHER.MainBottomTab}
         component={MainBottomTabTeacher}
+      />
+      <Stack.Screen
+        name={SCREEN_NAMES_STACK_TEACHER.Practice}
+        component={PracticeScreen}
       />
     </Stack.Navigator>
   );
