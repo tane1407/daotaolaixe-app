@@ -17,16 +17,20 @@ export const ItemNotification = ({
   time,
 }: ItemNotificationProps) => {
   return (
-    <View style={styles.card} >
+    <View style={styles.card}>
       <View style={styles.icon}>
-        <NotificationIcon/>
+        <NotificationIcon />
       </View>
       <View style={styles.content}>
         <CustomText fontFamily={FontFamily.bold} fontSize={FontSize.s16}>
-            {title}
+          {title}
         </CustomText>
-        <CustomText fontSize={FontSize.s16} moreProp={{numberOfLines: 2}} >{content}</CustomText>
-        <CustomText color={COLORS.gray} fontSize={FontSize.s14}>{time}</CustomText>
+        <CustomText fontSize={FontSize.s16} moreProp={{numberOfLines: 2}}>
+          {content}
+        </CustomText>
+        <CustomText color={COLORS.txtGray} fontSize={FontSize.s14}>
+          {time}
+        </CustomText>
       </View>
     </View>
   );
@@ -41,13 +45,13 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: COLORS.bgrPrimary,
+    borderColor: COLORS.bgr,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'flex-start',
   },
 
- icon: {
+  icon: {
     width: 40,
     height: 40,
     borderRadius: 300,
@@ -62,6 +66,6 @@ const styles = StyleSheet.create({
   content: {
     fontWeight: 'bold',
     flexShrink: 1,
-    gap:4,
+    gap: 4,
   },
 });

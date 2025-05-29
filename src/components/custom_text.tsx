@@ -1,12 +1,12 @@
-import React, {ReactNode} from 'react';
-import {Platform, Text, TextProps, TextStyle} from 'react-native';
-import {normalize} from '@/utils/responsive';
-import {FontFamily} from '@/shared/constants/FontStyles';
+import React, { ReactNode } from 'react';
+import { Platform, Text, TextProps, TextStyle } from 'react-native';
+import { normalize } from '@/utils/responsive';
+import { FontFamily } from '@/shared/constants/FontStyles';
 import { COLORS } from '@/shared/constants/Colors';
 import Animated from 'react-native-reanimated';
 
 
-interface CustomText extends TextProps{
+interface CustomText {
   text?: string;
   fontSize?: number;
   fontFamily?: string;
@@ -63,8 +63,8 @@ const CustomText = ({
           fontWeight: generateFontWeightInIos(fontFamily),
           fontStyle:
             Platform.OS == 'ios' &&
-            (fontFamily === FontFamily.italic ||
-              fontFamily === FontFamily.italicMedium)
+              (fontFamily === FontFamily.italic ||
+                fontFamily === FontFamily.italicMedium)
               ? 'italic'
               : undefined,
         },

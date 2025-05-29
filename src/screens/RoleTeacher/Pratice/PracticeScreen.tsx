@@ -1,12 +1,12 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {FlatList, View, StyleSheet} from 'react-native';
 import {CustomHeader} from '@/components/custom_header';
 import {ItemPractice} from './components/ItemPractice';
 import Spacer from '@/components/spacer';
 import {SpaceHorizontal} from '@/shared/constants/Another';
-import ConfirmButton from './components/ConfirmButton';
-import SuccessModal from './components/SuccessComfirm'; // Import đúng đường dẫn
-
+import {CustomButton} from '@/components/custom_btn';
+import {COLORS} from '@/shared/constants/Colors';
+import {CustomButtonHaveBgr} from '@/components/custom_button_have_bgr';
 
 const practices = [
   {
@@ -43,23 +43,15 @@ const practices = [
   },
   {
     id: 5,
-    name: 'Bùi Thanh Duy',
+    name: 'Bùi Thanh Huy',
     time: '18:00 - 21/4/2025',
     course: '46001K112B001',
     license: 'B1',
     plate: '75A-312.14',
   },
 ];
-export const PracticeScreen = () => {
-  const [modalVisible, setModalVisible] = useState(false);
-  const handleConfirm = () => {
-    // Xử lý logic xác nhận ở đây (gọi API nếu cần)
-    // Hiển thị modal
-    setModalVisible(true);
 
-    // Ẩn modal sau 2–3 giây (tuỳ ý)
-    setTimeout(() => setModalVisible(false), 2000);
-  };
+export const PracticeScreen = () => {
   return (
     <View style={styles.container}>
       <CustomHeader title="Xác nhận đăng ký thực hành" />
@@ -79,9 +71,8 @@ export const PracticeScreen = () => {
           />
         )}
       />
-            <ConfirmButton onPress={handleConfirm} />
 
-      <SuccessModal visible={modalVisible} onClose={() => setModalVisible(false)} />
+      <CustomButtonHaveBgr text="Xác nhận" />
     </View>
   );
 };
@@ -90,10 +81,9 @@ export default PracticeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: COLORS.bgr,
   },
   layout: {
-    paddingHorizontal: SpaceHorizontal,
-    paddingVertical: 12,
+    padding: SpaceHorizontal,
   },
 });

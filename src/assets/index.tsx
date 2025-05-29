@@ -9,6 +9,16 @@ export const imgs = {
 const wrapSvg = (Component: React.ComponentType<any>) => (props: any) =>
   <SvgWrapper component={Component} {...props} />;
 
+import TabNotification from "./svg/tab_notification.svg";
+import TabHomeScheduleTime from "./svg/tab_home_schedule_time.svg";
+import TabHomeScheduleRoom from "./svg/tab_home_schedule_room.svg";
+import TabHomeQAMem from "./svg/tab_home_qa_mem.svg";
+import TabHomeQADate from "./svg/tab_home_qa_date.svg";
+import TabHomeQandA from "./svg/tab_home_qanda.svg";
+import TabHomeAvatar from "./svg/tab_home_avatar.svg";
+import TabHomeAbsence from "./svg/tab_home_absence.svg";
+import TabHomeSurvey from "./svg/tab_home_survey.svg";
+import TabHomeMap from "./svg/tab_home_map.svg";
 import TabHome from './svg/tab_home.svg';
 import TabAcademicProgress from './svg/tab_academic_progress.svg';
 import TabAcademicSchedule from './svg/tab_academic_schedule.svg';
@@ -39,6 +49,7 @@ import PersonChat from "./svg/person_chat.svg";
 import AddQuestion from './svg/add_question.svg';
 import Notification from "./svg/bell.svg"
 import Success from "./svg/success.svg"
+import Search from './svg/search.svg';
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -58,6 +69,16 @@ export const TabQAndAIcon = wrapSvg(TabQAndA);
 export const TabQAndAActiveIcon = wrapSvg(TabQAndAActive);
 export const TabSurveyIcon = wrapSvg(TabSurvey);
 export const TabSurveyActiveIcon = wrapSvg(TabSurveyActive);
+export const TabHomeQandAIcon = wrapSvg(TabHomeQandA);
+export const TabHomeAbsenceIcon = wrapSvg(TabHomeAbsence);
+export const TabHomeSurveyIcon = wrapSvg(TabHomeSurvey);
+export const TabHomeMapIcon = wrapSvg(TabHomeMap);
+export const TabHomeAvatarIcon = wrapSvg(TabHomeAvatar);
+export const TabHomeScheduleTimeIcon = wrapSvg(TabHomeScheduleTime);
+export const TabHomeScheduleRoomIcon = wrapSvg(TabHomeScheduleRoom);
+export const TabHomeQAMemIcon = wrapSvg(TabHomeQAMem);
+export const TabHomeQADateIcon = wrapSvg(TabHomeQADate);
+export const TabnotificationIcon = wrapSvg(TabNotification);
 export const NotificationIcon = wrapSvg(Notification);
 export const NoImageIcon = wrapSvg(NoImage);
 export const DocumentTexClockFilledIcon = wrapSvg(DocumentTexClockFilled);
@@ -74,4 +95,5 @@ export const DotIcon = wrapSvg(Dot);
 export const ArrowRightIcon = wrapSvg(ArrowRight);
 export const PersonChatIcon = wrapSvg(PersonChat);
 export const AddQuestionIcon = wrapSvg(AddQuestion);
+export const SearchIcon = wrapSvg(Search);
 

@@ -43,7 +43,7 @@ export const FloatingButton = ({
 
 const styles = StyleSheet.create({
   btn: {
-    borderRadius: 10,
+    borderRadius: 16,
     padding: 15,
     backgroundColor: COLORS.brown,
   },

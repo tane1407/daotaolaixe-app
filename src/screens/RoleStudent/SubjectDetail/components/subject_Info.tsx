@@ -1,4 +1,6 @@
 import CustomText from '@/components/custom_text';
+import {RowText} from '@/components/row_text';
+import RowTextStatus from '@/components/row_text_status';
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
 import React from 'react';
@@ -21,47 +23,30 @@ export default function SubjectInfo({
   status,
   note,
 }: Props) {
-  const isPassed = status === 'Đạt';
-
   return (
     <View style={styles.container}>
       <CustomText styles={styles.subject}>{subject}</CustomText>
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Giáo viên:</CustomText>
-        <CustomText styles={styles.value}>{teacher}</CustomText>
-      </View>
+      <RowText label={'Giáo viên:'} value={teacher} valueStyle={styles.value} />
+      <RowText
+        label={'Ngày kiếm tra:'}
+        value={date}
+        valueStyle={{color: COLORS.blue, fontFamily: FontFamily.bold}}
+      />
+      <RowText
+        label={'Điểm:'}
+        value={score}
+        valueStyle={{fontFamily: FontFamily.bold}}
+      />
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Ngày kiểm tra:</CustomText>
-        <CustomText styles={{...styles.value, ...styles.boldText, color: '#0089DC'}}>
-          {date}
-        </CustomText>
-      </View>
-
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Điểm:</CustomText>
-        <CustomText styles={{...styles.value, ...styles.boldText}}>
-          {score}
-        </CustomText>
-      </View>
-
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Trạng thái:</CustomText>
-        <CustomText
-          styles={{
-            ...styles.status,
-            ...(isPassed ? styles.passed : styles.failed),
-          }}>
-          {status}
-        </CustomText>
-      </View>
+      <RowTextStatus label="Trạng thái: " value={'Đợi'} status={'pending'} />
 
       {note && (
-        <>
-          <CustomText styles={styles.label}>Ghi chú:</CustomText>
-          <CustomText styles={styles.note}>{note}</CustomText>
-        </>
+        <RowText
+          label={'Ghi chú: '}
+          value={note}
+          containerStyle={{marginBottom: 0}}
+        />
       )}
     </View>
   );
@@ -77,11 +62,7 @@ const styles = StyleSheet.create({
     color: COLORS.txtBlack,
     marginBottom: 16,
   },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 6,
-  },
+
   label: {
     fontSize: FontSize.s16,
     color: '#858585',

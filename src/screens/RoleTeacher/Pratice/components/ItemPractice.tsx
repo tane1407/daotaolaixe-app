@@ -1,15 +1,20 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {View, StyleSheet} from 'react-native';
 import CustomText from '@/components/custom_text';
-import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import {FontFamily} from '@/shared/constants/FontStyles';
 import {COLORS} from '@/shared/constants/Colors';
-// import
+import {RowText} from '@/components/row_text';
+import Spacer from '@/components/spacer';
+import {SpaceHorizontal} from '@/shared/constants/Another';
+import ScaleButton from '@/components/scale_button';
+
 interface ItemPracticesProps {
   name: string;
   time: string;
   course: string;
   license: string;
   plate: string;
+  onChooseItem?: (id: number) => void;
 }
 export const ItemPractice = ({
   name,
@@ -18,36 +23,41 @@ export const ItemPractice = ({
   license,
   plate,
 }: ItemPracticesProps): React.JSX.Element => {
+  const [isChoosen, setIsChoosen] = useState(false);
   return (
-    <View style={styles.card}>
-      <View style={styles.row}>
-        <CustomText fontSize={FontSize.s16} fontFamily={FontFamily.bold}>
-          {name}
-        </CustomText>
-      </View>
+    <ScaleButton
+      onPress={() => {
+        setIsChoosen(!isChoosen);
+      }}>
+      <View
+        style={[
+          styles.card,
+          {borderColor: isChoosen ? COLORS.primary : COLORS.border},
+        ]}>
+        <CustomText text={name} fontFamily={FontFamily.bold} />
+        <Spacer h={10} />
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Thời gian đăng ký: </CustomText>
-        <CustomText fontFamily={FontFamily.bold} color={COLORS.blue1}>
-          {time}
-        </CustomText>
-      </View>
+        <RowText
+          label={'Thời gian đăng ký: '}
+          value={time}
+          valueStyle={{fontFamily: FontFamily.bold, color: COLORS.blue1}}
+        />
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Khóa học: </CustomText>
-        <CustomText>{course}</CustomText>
-      </View>
+        <RowText label={'Khóa học: '} value={course} />
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Hạng xe: </CustomText>
-        <CustomText fontFamily={FontFamily.bold}>{license}</CustomText>
-      </View>
+        <RowText
+          label={'Hạng xe: '}
+          value={license}
+          valueStyle={{fontFamily: FontFamily.bold}}
+        />
 
-      <View style={styles.row}>
-        <CustomText styles={styles.label}>Biển số: </CustomText>
-        <CustomText>{plate}</CustomText>
+        <RowText
+          label={'Biển số: '}
+          value={plate}
+          containerStyle={{marginBottom: 0}}
+        />
       </View>
-    </View>
+    </ScaleButton>
   );
 };
 const styles = StyleSheet.create({
@@ -55,16 +65,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: COLORS.bgrPrimary,
-    padding: 16,
-  },
-  label: {
-    fontSize: FontSize.s16,
-    color: COLORS.gray,
-  },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 6,
+    borderColor: COLORS.border,
+    padding: SpaceHorizontal,
   },
 });

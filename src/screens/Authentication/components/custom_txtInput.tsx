@@ -1,42 +1,54 @@
-import {EyeIcon, EyeOffIcon, TabAccountIcon} from '@/assets';
+import {EyeIcon, EyeOffIcon} from '@/assets';
 import ScaleButton from '@/components/scale_button';
 import {COLORS} from '@/shared/constants/Colors';
-import {FontFamily} from '@/shared/constants/FontStyles';
-import {memo, useState} from 'react';
-import {StyleSheet, TextInput, TextInputProps, View} from 'react-native';
+import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import {normalize} from '@/utils/responsive';
+import {forwardRef, useState} from 'react';
+import {
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  View,
+  ViewStyle,
+} from 'react-native';
 
 interface CustomTextInputProps {
   iconRight?: React.ReactNode;
   iconLeft?: React.ReactNode;
   placeholder?: string;
-  value?: string;
-  onChangeText?: (text: string) => void;
   isSecurityMode?: boolean;
   moreProps?: TextInputProps;
+  moreStyles?: ViewStyle;
 }
 
-export const CustomTextInput = memo(
-  ({
-    iconRight,
-    iconLeft,
-    placeholder,
-    value,
-    onChangeText,
-    isSecurityMode = false,
-    moreProps,
-  }: CustomTextInputProps) => {
+export const CustomTextInput = forwardRef<TextInput, CustomTextInputProps>(
+  (
+    {
+      iconRight,
+      iconLeft,
+      placeholder,
+      isSecurityMode = false,
+      moreProps,
+      moreStyles,
+    }: CustomTextInputProps,
+    ref,
+  ) => {
     const [isSecure, setIsSecure] = useState(isSecurityMode);
 
     return (
-      <View style={styles.inputContainer}>
+      <View style={[styles.inputContainer, moreStyles]}>
         {iconLeft}
         <TextInput
+          ref={ref}
           style={styles.input}
           placeholder={placeholder}
-          value={value}
-          onChangeText={onChangeText}
           selectionColor={COLORS.primary}
           allowFontScaling={false}
+          onChangeText={text => {
+            if (typeof ref !== 'function' && ref?.current) {
+              ref.current.setNativeProps({text: text.trim()});
+            }
+          }}
           {...moreProps}
         />
         {iconRight}
@@ -67,5 +79,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
-  input: {flex: 1, fontFamily: FontFamily.medium, paddingLeft: 10},
+  input: {
+    flex: 1,
+    fontFamily: FontFamily.medium,
+    paddingLeft: 10,
+    fontSize: normalize(FontSize.s16),
+  },
 });

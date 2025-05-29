@@ -4,10 +4,10 @@ import {
   SafeAreaView,
   StyleSheet,
 } from 'react-native';
-import {ItemNotification} from './components/ItemNotification';
+import {ItemNotification} from './components/item_notification';
 import {CustomHeader} from '@/components/custom_header';
 import Spacer from '@/components/spacer';
-import { SpaceHorizontal } from '@/shared/constants/Another';
+import {SpaceHorizontal} from '@/shared/constants/Another';
 
 const notifications = [
   {
@@ -59,7 +59,6 @@ const notifications = [
       'Bạn đang có khóa học sắp hết thời hạn bảo lưu. Hãy xem xét và đăng ký lại...',
     time: '09:00 - 02/04/2025',
   },
-  // Thêm câu hỏi nếu cần
 ];
 
 export const NotificationScreen = () => {

@@ -26,7 +26,7 @@ const SurveyScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.bgrPrimary,
+    backgroundColor: COLORS.bgr,
     paddingTop: 0,
     paddingHorizontal: 0,
     paddingBottom: 0,
