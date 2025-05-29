@@ -5,15 +5,13 @@ import {COLORS} from '@/shared/constants/Colors';
 import {CustomHeader} from '@/components/custom_header';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import Spacer from '@/components/spacer';
-import {CustomButton} from '@/components/custom_btn';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {TextInput} from 'react-native-gesture-handler';
 import {CustomWideTextInput} from '@/components/custom_wide_txt_input';
 import {PickDate} from '@/components/pick_date';
 import {useGenericState} from '@/hooks/useGenericState';
+import {CustomButtonHaveBgr} from '@/components/custom_button_have_bgr';
 
 export const AbsentNotificationScreen = () => {
-  const insets = useSafeAreaInsets();
   const refInputReason = useRef<TextInput>(null);
   const dateAbsent = useGenericState<Date | null>(null);
 
@@ -38,15 +36,7 @@ export const AbsentNotificationScreen = () => {
         </View>
       </View>
 
-      <View
-        style={[
-          styles.viewWrapBtn,
-          {
-            paddingBottom: insets.bottom ?? 15,
-          },
-        ]}>
-        <CustomButton title="Gửi" onPress={() => {}} />
-      </View>
+      <CustomButtonHaveBgr text="Gửi" />
     </View>
   );
 };
@@ -59,12 +49,5 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: SpaceHorizontal,
-  },
-  viewWrapBtn: {
-    backgroundColor: COLORS.white,
-    borderTopWidth: 1,
-    borderColor: COLORS.yellowBorder,
-    paddingHorizontal: SpaceHorizontal,
-    paddingTop: 15,
   },
 });
