@@ -50,6 +50,7 @@ import AddQuestion from './svg/add_question.svg';
 import Notification from "./svg/bell.svg"
 import Success from "./svg/success.svg"
 import Search from './svg/search.svg';
+import People from './svg/people.svg';
 
 export const TabHomeIcon = wrapSvg(TabHome);
 export const TabAcademicProgressIcon = wrapSvg(TabAcademicProgress);
@@ -96,4 +97,5 @@ export const ArrowRightIcon = wrapSvg(ArrowRight);
 export const PersonChatIcon = wrapSvg(PersonChat);
 export const AddQuestionIcon = wrapSvg(AddQuestion);
 export const SearchIcon = wrapSvg(Search);
+export const PeopleIcon = wrapSvg(People);
 

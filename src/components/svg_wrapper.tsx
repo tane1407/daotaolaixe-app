@@ -6,8 +6,6 @@ import {ViewStyle} from 'react-native';
 interface SvgWrapperProps {
   component: React.ComponentType<any>;
   size?: number;
-  w?: number;
-  h?: number;
   color?: string;
   strokeColor?: string;
   style?: ViewStyle;
@@ -16,8 +14,6 @@ interface SvgWrapperProps {
 const SvgWrapper = ({
   component: SvgComponent,
   size = 20,
-  w,
-  h,
   color,
   strokeColor,
   style,
@@ -27,8 +23,7 @@ const SvgWrapper = ({
 
   return (
     <SvgComponent
-      width={w ?? scaledSize}
-      height={h ?? scaledSize}
+      size={scaledSize}
       fill={color}
       stroke={strokeColor}
       style={style}

@@ -11,6 +11,7 @@ import Divider from '@/components/divider';
 import {SpaceHorizontal} from '@/shared/constants/Another';
 import {COLORS} from '@/shared/constants/Colors';
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
+import Spacer from '@/components/spacer';
 
 export const SubjectDetailScreen = () => {
   return (
@@ -31,7 +32,8 @@ export const SubjectDetailScreen = () => {
         <Divider style={{marginVertical: 16}} />
 
         <View style={styles.row}>
-          <DocumentTexClockFilledIcon style={styles.icon} />
+          <DocumentTexClockFilledIcon size={20} />
+          <Spacer w={8} />
           <CustomText
             text="Lịch sử kiểm tra"
             color={COLORS.blue}
@@ -59,7 +61,7 @@ export const SubjectDetailScreen = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.white,
     flex: 1,
   },
   section: {
@@ -68,15 +70,5 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  icon: {
-    width: 24,
-    height: 24,
-    marginRight: 8,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: '#F4E7DC',
-    marginHorizontal: 16,
   },
 });
