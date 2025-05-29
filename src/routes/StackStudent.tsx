@@ -8,6 +8,7 @@ import {AbsentNotificationScreen} from '@/screens/RoleStudent/AbsentNotification
 import NotificationScreen from '@/screens/RoleStudent/Notification/NotificationScreen';
 import {QandAScreen} from '@/screens/RoleStudent/QandA/QandAScreen';
 
+
 const Stack = createNativeStackNavigator();
 
 export const StackStudent = () => {

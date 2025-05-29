@@ -27,7 +27,7 @@ export default function SubjectInfo({
     <View style={styles.container}>
       <CustomText styles={styles.subject}>{subject}</CustomText>
 
-      <RowText label={'Giáo viên:'} value={teacher} valueStyle={styles.value} />
+      <RowText label={'Giáo viên:'} value={teacher} />
       <RowText
         label={'Ngày kiếm tra:'}
         value={date}
@@ -61,39 +61,5 @@ const styles = StyleSheet.create({
     fontSize: FontSize.s18,
     color: COLORS.txtBlack,
     marginBottom: 16,
-  },
-
-  label: {
-    fontSize: FontSize.s16,
-    color: '#858585',
-  },
-  value: {
-    fontSize: FontSize.s16,
-    fontFamily: FontFamily.regular,
-    color: COLORS.txtBlack,
-  },
-  boldText: {
-    fontFamily: FontFamily.bold,
-  },
-  status: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
-    fontFamily: FontFamily.bold,
-    fontSize: FontSize.s12,
-    textAlign: 'center',
-    minWidth: 50,
-  },
-  passed: {
-    backgroundColor: '#28a745',
-    color: '#fff',
-  },
-  failed: {
-    backgroundColor: '#dc3545',
-    color: '#fff',
-  },
-  note: {
-    marginTop: 4,
-    fontSize: FontSize.s16,
   },
 });

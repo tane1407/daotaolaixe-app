@@ -1,7 +1,8 @@
 import {FontFamily, FontSize} from '@/shared/constants/FontStyles';
-import React from 'react';
+import React, {useMemo} from 'react';
 import {View, StyleSheet} from 'react-native';
 import CustomText from '@/components/custom_text';
+import {DotAndTxt} from '@/components/dot_and_txt';
 
 interface ItemTestHistorProps {
   date: string;
@@ -18,7 +19,7 @@ export default function ItemTestHistory({
   score,
   status,
 }: ItemTestHistorProps) {
-  const isPassed = status === 'Đạt';
+  const isPassed = useMemo(() => status === 'Đạt', [status]);
 
   return (
     <View style={styles.row}>
@@ -39,18 +40,7 @@ export default function ItemTestHistory({
           <CustomText text={score.toString()} styles={styles.score} />
         </View>
 
-        <View style={styles.statusRow}>
-          <View
-            style={[styles.dot, isPassed ? styles.greenDot : styles.redDot]}
-          />
-          <CustomText
-            text={status}
-            styles={{
-              ...styles.statusText,
-              color: isPassed ? 'green' : 'red',
-            }}
-          />
-        </View>
+        <DotAndTxt label={status} status={isPassed ? 'success' : 'failed'} />
       </View>
     </View>
   );
@@ -123,26 +113,5 @@ const styles = StyleSheet.create({
   score: {
     fontSize: FontSize.s16,
     fontFamily: FontFamily.bold,
-  },
-  statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginRight: 6,
-  },
-  greenDot: {
-    backgroundColor: 'green',
-  },
-  redDot: {
-    backgroundColor: 'red',
-  },
-  statusText: {
-    fontWeight: 'bold',
-    fontSize: FontSize.s12,
   },
 });

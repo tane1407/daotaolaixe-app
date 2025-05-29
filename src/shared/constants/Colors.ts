@@ -13,6 +13,8 @@ export const COLORS = {
   border: '#ECD7C5',
   txtGray: '#858585',
   blue1: '#0089DC',
+  border2: '#FCECCC',
+  bgGreen: '#E6F8EC',
   yellow1: '#FFF5DC',
   green: '#00B73E',
 };
