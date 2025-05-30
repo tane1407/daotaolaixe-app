@@ -61,3 +61,5 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
 });
+//Detail
+

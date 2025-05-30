@@ -9,7 +9,7 @@ interface ItemNotificationProps {
   title: string;
   content: string;
   time: string;
-  onPress: () => void;
+  onPress: () => void; //change
 }
 
 export const ItemNotification = ({

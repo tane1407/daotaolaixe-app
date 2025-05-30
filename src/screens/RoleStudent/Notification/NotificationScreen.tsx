@@ -62,7 +62,7 @@ export const NotificationScreen = () => {
             time={item.time}
              onPress={() =>
               navigation.navigate(SCREEN_NAMES_STACK_STUDENT.NotificationDetail, {
-                notification: item,
+                notification: item, //change
               })
             }
           />
