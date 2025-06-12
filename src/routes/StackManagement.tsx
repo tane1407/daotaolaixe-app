@@ -1,7 +1,6 @@
 import {SCREEN_NAMES_STACK_MANAGEMENT} from '@/shared/constants/ScreenNames';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {MainBottomTabManagement} from './MainBottomTabManagement';
-
 const Stack = createNativeStackNavigator();
 
 export const StackManagement = () => {

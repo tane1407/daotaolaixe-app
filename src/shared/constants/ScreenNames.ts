@@ -27,7 +27,6 @@ export const SCREEN_NAMES_STACK_MANAGEMENT = {
   Statistics: 'Statistics',
   QAndA: 'QAndA',
   Survey: 'Survey',
-  Account: 'Account',
 };
 
 export const SCREEN_NAMES_STACK_AUTH = {
