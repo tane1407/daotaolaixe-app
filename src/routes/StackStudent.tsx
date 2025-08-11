@@ -18,7 +18,7 @@ export const StackStudent = () => {
       screenOptions={{
         headerShown: false,
       }}>
-      {/* <Stack.Screen
+      <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.MainBottomTab}
         component={MainBottomTabStudent}
       />
@@ -37,7 +37,7 @@ export const StackStudent = () => {
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.AbsentNotification}
         component={AbsentNotificationScreen}
-      /> */}
+      />
       <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.Notification}
         component={NotificationScreen}
@@ -46,10 +46,10 @@ export const StackStudent = () => {
         name={SCREEN_NAMES_STACK_STUDENT.NotificationDetail}
         component={NotificationDetailScreen}
       />
-      {/* <Stack.Screen
+      <Stack.Screen
         name={SCREEN_NAMES_STACK_STUDENT.QandA}
         component={QandAScreen}
-      /> */}
+      />
     </Stack.Navigator>
   );
 };
